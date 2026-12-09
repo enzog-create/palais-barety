@@ -871,10 +871,11 @@ const NICE_VIDEO = null;
     try{
       const data=Object.fromEntries(new FormData(form).entries());
       const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-      if(!r.ok) throw new Error(r.status);
+      let j={}; try{ j=await r.json(); }catch(_){}
+      if(!r.ok || String(j.success)==='false'){ const m=(j.message||('Erreur '+r.status)); console.warn('FormSubmit',r.status,j); throw new Error(m); }
       form.hidden=true; done.hidden=false; form.reset();
-    }catch(_){
-      err.textContent="L'envoi n'a pas abouti. Vous pouvez écrire directement à contact.palaisbarety@gmail.com.";
+    }catch(x){
+      err.textContent="L'envoi n'a pas abouti ("+(x&&x.message||'')+"). Vous pouvez écrire directement à contact.palaisbarety@gmail.com.";
     }finally{ send.disabled=false; send.firstChild.textContent='Envoyer ma demande '; }
   });
 
