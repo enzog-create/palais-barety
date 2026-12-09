@@ -736,7 +736,7 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
     <div class="who rise d2"><small>Propriétaire</small>SAS Baréty Investissement</div>
     <p class="owner rise d2">Titulaire de l'ordonnance d'acquisition, SAS Baréty Investissement est seule à pouvoir présenter le palais. Chaque échange se noue directement avec le propriétaire, sans intermédiaire, dans la plus grande discrétion.</p>
     <a class="btn rise d3" href="#contact" data-form>Demander le dossier <span>→</span></a>
-    <p class="mail rise d3">contact.palaisbarety@gmail.com</p>
+    <p class="mail rise d3">contact@lepalaisbarety.com</p>
   </div>
 </section>
 
@@ -879,7 +879,7 @@ const NICE_VIDEO = null;
       if(!r.ok || String(j.success)==='false'){ const m=(j.message||('Erreur '+r.status)); console.warn('FormSubmit',r.status,j); throw new Error(m); }
       form.hidden=true; done.hidden=false; form.reset();
     }catch(x){
-      err.textContent="L'envoi n'a pas abouti ("+(x&&x.message||'')+"). Vous pouvez écrire directement à contact.palaisbarety@gmail.com.";
+      err.textContent="L'envoi n'a pas abouti ("+(x&&x.message||'')+"). Vous pouvez écrire directement à contact@lepalaisbarety.com.";
     }finally{ send.disabled=false; send.firstChild.textContent='Envoyer ma demande '; }
   });
 
