@@ -420,6 +420,36 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
 .det-mosaic img{width:100%;height:auto;display:block}
 @media (max-width:1000px){.det-split{grid-template-columns:1fr}.det-mosaic{margin:0 auto}}
 .nav.solid,.nav.solid:is(*){background:var(--canson) url(img/lin.webp) 0 0/512px 512px!important}
+/* ——— formulaire ——— */
+.fm{position:fixed;inset:0;z-index:160;background:rgba(52,36,26,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .5s var(--ease)}
+.fm.open{opacity:1}
+.fm[hidden]{display:none}
+.fm-box{position:relative;width:min(820px,100%);max-height:calc(100vh - 40px);max-height:calc(100svh - 40px);overflow:auto;background:var(--canson) url(img/lin.webp) 0 0/512px 512px;padding:clamp(28px,5vw,60px);box-shadow:0 60px 120px -40px rgba(0,0,0,.6);border:1px solid rgba(168,134,79,.5);transform:translateY(20px);transition:transform .6s var(--ease)}
+.fm.open .fm-box{transform:none}
+.fm-box::before{content:"";position:absolute;inset:10px;border:1px solid rgba(168,134,79,.3);pointer-events:none}
+.fm-x{position:absolute;top:18px;right:22px;background:none;border:0;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--encre-2);cursor:pointer;padding:10px;z-index:2}
+.fm h2{font-family:var(--display);font-weight:400;font-size:clamp(32px,3.6vw,50px);line-height:1.08;padding-right:60px}
+.fm h2 em{color:var(--terra)}
+.fm-intro,.fm-done p{margin-top:16px;font-family:var(--serif);font-size:20px;line-height:1.45;color:var(--encre-2);max-width:56ch}
+.fm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;margin-top:34px}
+.fm-grid .full{grid-column:1/-1}
+.fm label{display:flex;flex-direction:column;gap:8px;font:500 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--encre-2)}
+.fm label span{text-transform:none;letter-spacing:0;font-weight:400}
+.fm input,.fm select,.fm textarea{font:400 17px/1.4 var(--sans);color:var(--encre);background:rgba(255,252,244,.55);border:0;border-bottom:1px solid rgba(43,34,25,.35);padding:12px 4px;border-radius:0;letter-spacing:0;text-transform:none;outline:none;transition:border-color .3s,background .3s;-webkit-appearance:none;appearance:none;width:100%}
+.fm select{background-image:linear-gradient(45deg,transparent 50%,var(--encre-2) 50%),linear-gradient(135deg,var(--encre-2) 50%,transparent 50%);background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px}
+.fm input:focus,.fm select:focus,.fm textarea:focus{border-bottom-color:var(--terra);background:rgba(255,252,244,.85)}
+.fm textarea{resize:vertical;min-height:84px}
+.fm .fm-ok{flex-direction:row;align-items:flex-start;gap:12px;text-transform:none;letter-spacing:0;font-size:14px;font-weight:400}
+.fm .fm-ok input{width:18px;height:18px;flex:none;margin-top:2px;-webkit-appearance:checkbox;appearance:auto;accent-color:var(--terra)}
+.fm-hp{position:absolute;left:-9999px;opacity:0}
+.fm-err{min-height:22px;margin-top:18px;color:#9a3a22;font-size:15px}
+.fm-send{margin-top:8px;display:inline-flex;align-items:center;gap:16px;padding:20px 36px;background:var(--brun);color:var(--canson);border:0;font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:background .4s}
+.fm-send:hover{background:var(--terra)}
+.fm-send[disabled]{opacity:.6;cursor:wait}
+.fm-done{padding:30px 0 10px}
+.mail{display:block;margin-top:22px;font-size:14px;letter-spacing:.08em;color:rgba(228,214,191,.8)}
+@media (max-width:640px){.fm{padding:0;align-items:stretch}.fm-box{max-height:100svh;height:100svh;border:0}.fm-grid{grid-template-columns:1fr}}
+
 /* ——— mobile & tactile : fluidité ——— */
 @media (max-width:900px),(hover:none){
   .nav,.nav.solid{backdrop-filter:none}
@@ -463,7 +493,7 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
     <li><a href="#carre-dor">Le Carré d'Or</a></li>
     <li><a href="#potentiel">Potentiel</a></li>
   </ul>
-  <a href="#contact" class="cta">Nous contacter</a>
+  <a href="#contact" class="cta" data-form>Nous contacter</a>
 </nav>
 
 <!-- ═════════ OUVERTURE : le ciel, les nuages, le palais ═════════ -->
@@ -597,7 +627,7 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
       <div class="rise"><b data-count="1734">1 734</b><span>m² de terrain</span></div>
       <div class="rise d1"><b>≈ <span data-count="1100" style="all:unset">1 100</span></b><span>m² de parc arboré inscrit</span></div>
       <div class="rise d2"><b data-count="3000">3 000</b><span>m² hors terrasses, jardins et coursives</span></div>
-      <div class="rise"><b>28<sup>+1</sup></b><span>Appartements et villa «&nbsp;Le Petit Palais&nbsp;»</span></div>
+      <div class="rise"><b>≈ 230<sup>m²</sup></b><span>Appartement historique inscrit</span></div>
       <div class="rise d1"><b data-count="24">24</b><span>Stationnements en sous-sol</span></div>
       <div class="rise d2"><b>R+5</b><span>Cinq niveaux sur rez-de-chaussée</span></div>
     </div>
@@ -610,7 +640,7 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
       <h2 class="h2 from-l d1">Au cœur du <em>Carré d'Or</em></h2>
       <div class="body rise d2" style="margin-top:36px">
         <p>Entre le boulevard Victor Hugo et la Promenade des Anglais&nbsp;: la mer, les palaces du front de mer, la zone piétonne et le Vieux-Nice sont à distance de marche.</p>
-        <p>Bâtiment de grand standing élevé de cinq niveaux sur rez-de-chaussée, combles aménagés en duplex avec toits-terrasses offrant une vue à 360°. Rez-de-jardin avec niveau en sous-sol aménageable, pavillon indépendant «&nbsp;Le Petit Palais&nbsp;» dans le parc et 24 stationnements en sous-sol.</p>
+        <p>Bâtiment de grand standing élevé de cinq niveaux sur rez-de-chaussée, toits-terrasses offrant une vue à 360°. Rez-de-jardin avec niveau en sous-sol aménageable, pavillon indépendant «&nbsp;Le Petit Palais&nbsp;» dans le parc et 24 stationnements en sous-sol.</p>
       </div>
       <div class="dist rise d3">
         <div><b>50 m</b><span>Rue piétonne</span></div>
@@ -701,8 +731,8 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
     <h2 class="from-l d1">Pour en savoir<br><em>davantage</em></h2>
     <div class="who rise d2"><small>Propriétaire</small>SAS Baréty Investissement</div>
     <p class="owner rise d2">Titulaire de l'ordonnance d'acquisition, SAS Baréty Investissement est seule à pouvoir présenter le palais. Chaque échange se noue directement avec le propriétaire, sans intermédiaire, dans la plus grande discrétion.</p>
-    <a class="btn rise d3" href="mailto:contact.palaisbarety@gmail.com?subject=Palais%20Bar%C3%A9ty%20%E2%80%94%20Demande%20de%20dossier%20confidentiel&body=Madame%2C%20Monsieur%2C%0D%0A%0D%0AJe%20souhaite%20recevoir%20le%20dossier%20confidentiel%20du%20Palais%20Bar%C3%A9ty.%0D%0A%0D%0ANom%20et%20pr%C3%A9nom%20%3A%0D%0ASoci%C3%A9t%C3%A9%20ou%20structure%20d%27acquisition%20%3A%0D%0AFonction%20%3A%0D%0AT%C3%A9l%C3%A9phone%20%3A%0D%0APays%20de%20r%C3%A9sidence%20%3A%0D%0A%0D%0ANature%20du%20projet%20%28r%C3%A9sidence%2C%20h%C3%B4tellerie%2C%20investissement%20patrimonial%2C%20autre%29%20%3A%0D%0AAcquisition%20en%20propre%20ou%20via%20une%20soci%C3%A9t%C3%A9%20%3A%0D%0AHorizon%20d%27acquisition%20envisag%C3%A9%20%3A%0D%0AConseil%20accompagnant%20le%20projet%20%28notaire%2C%20avocat%2C%20banque%29%2C%20le%20cas%20%C3%A9ch%C3%A9ant%20%3A%0D%0A%0D%0APr%C3%A9cisions%20%C3%A9ventuelles%20%3A%0D%0A%0D%0A%0D%0AJe%20vous%20remercie%20par%20avance.%0D%0A%0D%0ACordialement%2C%0D%0A">Demander le dossier <span>→</span></a>
-    <a class="mail rise d3" href="mailto:contact.palaisbarety@gmail.com?subject=Palais%20Bar%C3%A9ty%20%E2%80%94%20Demande%20de%20dossier%20confidentiel&body=Madame%2C%20Monsieur%2C%0D%0A%0D%0AJe%20souhaite%20recevoir%20le%20dossier%20confidentiel%20du%20Palais%20Bar%C3%A9ty.%0D%0A%0D%0ANom%20et%20pr%C3%A9nom%20%3A%0D%0ASoci%C3%A9t%C3%A9%20ou%20structure%20d%27acquisition%20%3A%0D%0AFonction%20%3A%0D%0AT%C3%A9l%C3%A9phone%20%3A%0D%0APays%20de%20r%C3%A9sidence%20%3A%0D%0A%0D%0ANature%20du%20projet%20%28r%C3%A9sidence%2C%20h%C3%B4tellerie%2C%20investissement%20patrimonial%2C%20autre%29%20%3A%0D%0AAcquisition%20en%20propre%20ou%20via%20une%20soci%C3%A9t%C3%A9%20%3A%0D%0AHorizon%20d%27acquisition%20envisag%C3%A9%20%3A%0D%0AConseil%20accompagnant%20le%20projet%20%28notaire%2C%20avocat%2C%20banque%29%2C%20le%20cas%20%C3%A9ch%C3%A9ant%20%3A%0D%0A%0D%0APr%C3%A9cisions%20%C3%A9ventuelles%20%3A%0D%0A%0D%0A%0D%0AJe%20vous%20remercie%20par%20avance.%0D%0A%0D%0ACordialement%2C%0D%0A">contact.palaisbarety@gmail.com</a>
+    <a class="btn rise d3" href="#contact" data-form>Demander le dossier <span>→</span></a>
+    <p class="mail rise d3">contact.palaisbarety@gmail.com</p>
   </div>
 </section>
 
@@ -710,6 +740,40 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
   <span>Palais Baréty · 31, rue du Maréchal Joffre · 06000 Nice</span>
   <span>Informations non contractuelles</span>
 </footer>
+
+<div class="fm" id="fm" role="dialog" aria-modal="true" aria-labelledby="fmTitle" hidden>
+  <div class="fm-box">
+    <button type="button" class="fm-x" id="fmClose" aria-label="Fermer">Fermer ✕</button>
+    <form id="fmForm" novalidate>
+      <h2 id="fmTitle">Demander le <em>dossier confidentiel</em></h2>
+      <p class="fm-intro">Quelques informations nous permettent de vous adresser un dossier nominatif. Vos réponses restent strictement confidentielles.</p>
+      <input type="hidden" name="_subject" value="Palais Baréty — Nouvelle demande de dossier">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="fm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="fm-grid">
+        <label class="full">Nom et prénom *<input name="Nom et prénom" required autocomplete="name"></label>
+        <label>E-mail *<input type="email" name="email" required autocomplete="email"></label>
+        <label>Téléphone<input type="tel" name="Téléphone" autocomplete="tel"></label>
+        <label>Société ou structure d'acquisition<input name="Société" autocomplete="organization"></label>
+        <label>Fonction<input name="Fonction" autocomplete="organization-title"></label>
+        <label>Pays de résidence<input name="Pays de résidence" autocomplete="country-name"></label>
+        <label>Nature du projet<select name="Nature du projet"><option value="">Choisir</option><option>Résidence de prestige</option><option>Hôtellerie</option><option>Investissement patrimonial</option><option>Autre</option></select></label>
+        <label>Acquisition<select name="Acquisition"><option value="">Choisir</option><option>En propre</option><option>Via une société</option><option>À définir</option></select></label>
+        <label>Horizon d'acquisition<select name="Horizon"><option value="">Choisir</option><option>Moins de 6 mois</option><option>6 à 12 mois</option><option>Plus de 12 mois</option></select></label>
+        <label class="full">Conseil accompagnant le projet <span>(notaire, avocat, banque)</span><input name="Conseil"></label>
+        <label class="full">Précisions éventuelles<textarea name="Message" rows="3"></textarea></label>
+        <label class="full fm-ok"><input type="checkbox" name="Consentement" value="Oui" required> J'accepte que ces informations soient utilisées uniquement pour répondre à ma demande. *</label>
+      </div>
+      <p class="fm-err" id="fmErr" role="alert"></p>
+      <button type="submit" class="fm-send" id="fmSend">Envoyer ma demande <span>→</span></button>
+    </form>
+    <div class="fm-done" id="fmDone" hidden>
+      <h2>Merci, <em>votre demande est bien reçue.</em></h2>
+      <p>Le propriétaire reviendra vers vous personnellement, dans la plus grande discrétion.</p>
+      <button type="button" class="fm-send" id="fmDoneClose">Retour au site</button>
+    </div>
+  </div>
+</div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true"><button class="x" id="lbx">Fermer ✕</button><img id="lbimg" alt=""><div class="cap" id="lbcap"></div></div>
 
@@ -789,6 +853,30 @@ const NICE_VIDEO = null;
   $('#galPrev').addEventListener('click',()=>row.scrollBy({left:-step(),behavior:'smooth'}));
   $('#galNext').addEventListener('click',()=>row.scrollBy({left:step(),behavior:'smooth'}));
   row.addEventListener('keydown',e=>{if(e.key==='ArrowRight')row.scrollBy({left:step(),behavior:'smooth'});if(e.key==='ArrowLeft')row.scrollBy({left:-step(),behavior:'smooth'});});
+
+
+  /* ——— formulaire de demande ——— */
+  const fm=$('#fm'), form=$('#fmForm'), done=$('#fmDone'), err=$('#fmErr'), send=$('#fmSend');
+  const ENDPOINT='https://formsubmit.co/ajax/contact.palaisbarety@gmail.com';
+  function openFm(e){ if(e)e.preventDefault(); fm.hidden=false; document.body.style.overflow='hidden'; requestAnimationFrame(()=>fm.classList.add('open')); setTimeout(()=>{ const f=form.querySelector('input:not([type=hidden]):not(.fm-hp)'); if(f&&!done.hidden===false) f.focus(); },350); }
+  function closeFm(){ fm.classList.remove('open'); document.body.style.overflow=''; setTimeout(()=>{fm.hidden=true;},450); }
+  $$('[data-form]').forEach(a=>a.addEventListener('click',openFm));
+  $('#fmClose').addEventListener('click',closeFm); $('#fmDoneClose').addEventListener('click',closeFm);
+  fm.addEventListener('click',e=>{ if(e.target===fm) closeFm(); });
+  addEventListener('keydown',e=>{ if(e.key==='Escape' && !fm.hidden) closeFm(); });
+  form.addEventListener('submit',async e=>{
+    e.preventDefault(); err.textContent='';
+    if(!form.checkValidity()){ const bad=form.querySelector(':invalid'); err.textContent=bad&&bad.type==='checkbox'?'Merci de cocher la case de consentement.':'Merci de renseigner votre nom et une adresse e-mail valide.'; if(bad) bad.focus(); return; }
+    send.disabled=true; send.firstChild.textContent='Envoi en cours ';
+    try{
+      const data=Object.fromEntries(new FormData(form).entries());
+      const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+      if(!r.ok) throw new Error(r.status);
+      form.hidden=true; done.hidden=false; form.reset();
+    }catch(_){
+      err.textContent="L'envoi n'a pas abouti. Vous pouvez écrire directement à contact.palaisbarety@gmail.com.";
+    }finally{ send.disabled=false; send.firstChild.textContent='Envoyer ma demande '; }
+  });
 
   /* ——— visionneuse ——— */
   const lb=$('#lb'), lbimg=$('#lbimg'), lbcap=$('#lbcap');
