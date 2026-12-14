@@ -507,6 +507,44 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.from-l,.from-r,.rise{opacity:1;transform:none}}
 
+/* programme par niveau */
+.niv-sec{padding:clamp(90px,13vh,150px) 0;border-top:1px solid rgba(43,34,25,.15)}
+.niv-sec .lead{font-family:var(--serif);font-size:clamp(19px,1.5vw,23px);color:#3e3227;max-width:58ch;margin:24px 0 clamp(50px,7vh,80px)}
+.niv-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(30px,4vw,70px);align-items:start}
+.niv{display:grid;grid-template-columns:clamp(120px,15vw,210px) minmax(0,1fr);row-gap:0}
+.niv .row{display:contents}
+.niv .bd{position:relative;height:clamp(62px,7.6vh,78px);background:#f1e8d8;border:1px solid rgba(107,74,54,.5);border-top:none;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:clamp(18px,1.6vw,24px);color:var(--brun);transition:background .5s var(--ease),color .5s var(--ease)}
+.niv .bd::before{content:"";position:absolute;inset:14px 12px 12px;background:repeating-linear-gradient(90deg,transparent 0 6%,rgba(107,74,54,.2) 6% 11%,transparent 11% 16.66%);border-radius:6px 6px 0 0;pointer-events:none}
+.niv .bd>span{position:relative;background:#f1e8d8;padding:0 10px;line-height:1.2}
+.niv .roof .bd>span{background:none}
+.niv .under .bd>span{background:#d7c7aa}
+.niv .row:hover .bd>span,.niv .row.on .bd>span{background:var(--brun)}
+.niv .roof .bd{clip-path:polygon(0 100%,100% 100%,88% 0,12% 0);border:none;background:#cdb995;color:var(--brun)}
+.niv .row:nth-child(2) .bd{border-top:1px solid rgba(107,74,54,.5)}
+.niv .ground .bd::after{content:"";position:absolute;left:-18px;right:-18px;bottom:-3px;height:3px;background:var(--brun)}
+.niv .under .bd{background:repeating-linear-gradient(135deg,#dccdb2 0 6px,#d2c1a3 6px 12px);border:1px dashed rgba(107,74,54,.6);margin-top:12px}
+.niv .under .bd::before,.niv .roof .bd::before{display:none}
+.niv .tx{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 92px 52px;gap:18px;align-items:center;padding:0 0 0 clamp(16px,2vw,30px);border-bottom:1px solid rgba(43,34,25,.14);transition:background .5s var(--ease)}
+.niv .under .tx{margin-top:12px}
+.niv .tx b{font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--brun)}
+.niv .tx span{color:#3e3227;font-size:16.5px;line-height:1.45}
+.niv .tx i{font-style:normal;text-align:right;font-size:15px;color:#6b5a48;white-space:nowrap}
+.niv .tx em{font-style:normal;text-align:right;font-family:var(--display);font-size:26px;color:var(--terra)}
+.niv .row:hover .bd,.niv .row.on .bd{background:var(--brun);color:#f3ebdd}
+.niv .row:hover .tx,.niv .row.on .tx{background:rgba(107,74,54,.08)}
+.niv .tot{grid-column:1/-1;display:grid;grid-template-columns:clamp(120px,15vw,210px) minmax(0,150px) minmax(0,1fr) 92px 52px;gap:18px;align-items:center;margin-top:14px;padding:16px 0;border-top:2px solid var(--brun)}
+.niv .tot b{grid-column:2;font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.niv .tot span{font-size:15px;color:#6b5a48}
+.niv .tot i{font-style:normal;text-align:right;font-weight:500}
+.niv .tot em{font-style:normal;text-align:right;font-family:var(--display);font-size:30px;color:var(--terra)}
+.niv-legend{display:flex;gap:26px;margin-top:10px;font-size:13px;color:#6b5a48;padding-left:2px}
+.niv-cards{display:grid;gap:16px}
+.niv-cards div{background:var(--brun) url(img/lin-sombre.webp) 0 0/512px 512px;color:#f3ebdd;padding:28px 26px}
+.niv-cards b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(40px,3.4vw,52px);line-height:1}
+.niv-cards span{display:block;margin-top:12px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--or-l);line-height:1.7}
+.niv-note{margin-top:clamp(36px,5vh,56px);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8a7760}
+@media (max-width:980px){.niv-grid{grid-template-columns:1fr}.niv-cards{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.niv{grid-template-columns:78px minmax(0,1fr)}.niv .bd{height:auto;min-height:64px;font-size:16px}.niv .tx{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0 10px 14px}.niv .tx b{grid-column:1/-1;font-size:11.5px}.niv .tx span{font-size:15px}.niv .tx i{grid-column:1;text-align:left;font-size:13.5px}.niv .tx em{grid-column:2;grid-row:2/4;font-size:24px}.niv .tot{grid-template-columns:78px minmax(0,1fr) auto;gap:4px 12px}.niv .tot b{grid-column:2}.niv .tot span{grid-column:2}.niv .tot i{grid-column:2;text-align:left}.niv .tot em{grid-column:3;grid-row:1/4}.niv-cards{grid-template-columns:1fr}}
 /* avant / après, façon book */
 .slide-ba{background:var(--brun) url(img/lin-sombre.webp) 0 0/512px 512px;color:#f3ebdd;padding:clamp(90px,14vh,160px) 0;border-top:1px solid rgba(212,185,138,.22)}
 .slide-ba+.slide-ba{border-top:1px solid rgba(212,185,138,.22)}
@@ -756,6 +794,33 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
   </div>
 </section>
 
+<section class="niv-sec" id="programme">
+  <div class="wrap">
+    <h2 class="h2 rise">Le programme <em>par niveau</em></h2>
+    <p class="lead rise d1">Dans l'hypothèse hôtelière&nbsp;: les chambres dans les étages, le restaurant au jardin, le spa au sous-sol.</p>
+    <div class="niv-grid">
+      <div class="rise">
+        <div class="niv">
+      <div class="row roof"><div class="bd"><span>5e</span></div><div class="tx"><b>5e étage et combles</b><span>Suites en duplex, toits-terrasses à 360°</span><i>195,7 m²</i><em>5</em></div></div>
+      <div class="row "><div class="bd"><span>4e</span></div><div class="tx"><b>4e étage</b><span>Chambres et suites, balcon filant</span><i>458,9 m²</i><em>12</em></div></div>
+      <div class="row "><div class="bd"><span>3e</span></div><div class="tx"><b>3e étage</b><span>Chambres et suites</span><i>465,8 m²</i><em>12</em></div></div>
+      <div class="row "><div class="bd"><span>2e</span></div><div class="tx"><b>2e étage</b><span>Chambres et suites</span><i>481,5 m²</i><em>12</em></div></div>
+      <div class="row "><div class="bd"><span>1er</span></div><div class="tx"><b>1er étage</b><span>Suite historique inscrite (≈ 230 m²) et chambres</span><i>485,0 m²</i><em>9</em></div></div>
+      <div class="row ground"><div class="bd"><span>RDC</span></div><div class="tx"><b>Rez-de-chaussée</b><span>Réception, bar, restaurant, cuisine · ouvert sur le parc</span><i>421,6 m²</i><em>–</em></div></div>
+      <div class="row under"><div class="bd"><span>SS</span></div><div class="tx"><b>Sous-sol</b><span>Spa de 200 m², lingerie, réserves, locaux techniques · 24 places de parking</span><i>452,4 m²</i><em>–</em></div></div>
+          <div class="tot"><b>Total</b><span>Hors parc, terrasses et parkings</span><i>3&nbsp;000 m²</i><em>50</em></div>
+        </div>
+      </div>
+      <div class="niv-cards rise d1">
+        <div><b>≈ 42 m²</b><span>Surface brute par clé, étages 1 à 5</span></div>
+        <div><b>1&nbsp;100 m²</b><span>Parc&nbsp;: terrasse d'été d'environ 120 couverts</span></div>
+        <div><b>24 places</b><span>Parking en sous-sol, service voiturier</span></div>
+      </div>
+    </div>
+    <p class="niv-note">Répartition indicative, à valider par l'architecte et l'ABF · surfaces non contractuelles</p>
+  </div>
+</section>
+
 <section class="slide-ba" id="demain">
   <div class="wrap">
     <h2 class="rise">Le jardin devient <em>la table d'été</em></h2>
@@ -966,5 +1031,6 @@ const NICE_VIDEO = null;
 
 })();
 </script>
+<script>document.querySelectorAll(".niv .row").forEach(r=>r.addEventListener("click",()=>{document.querySelectorAll(".niv .row.on").forEach(x=>x!==r&&x.classList.remove("on"));r.classList.toggle("on")}));</script>
 </body>
 </html>
