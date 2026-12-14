@@ -507,27 +507,26 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.from-l,.from-r,.rise{opacity:1;transform:none}}
 
-/* avant / après */
-.ba-sec{padding:clamp(90px,13vh,150px) 0}
-.ba-intro{max-width:60ch;font-family:var(--serif);font-size:clamp(19px,1.5vw,23px);color:#3e3227;margin:26px 0 clamp(50px,7vh,80px)}
-.ba-item{margin-bottom:clamp(60px,9vh,110px)}
-.ba-item h3{font-family:var(--display);font-weight:400;font-size:clamp(30px,3vw,46px);line-height:1.1;margin-bottom:10px}
-.ba-item>p{max-width:62ch;color:#3e3227;margin-bottom:24px}
-.ba{position:relative;aspect-ratio:3/2;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;background:#2b2219;box-shadow:0 40px 80px -40px rgba(43,34,25,.55)}
-.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;pointer-events:none}
-.ba .ba-after{clip-path:inset(0 0 0 var(--p,50%))}
-.ba .ba-line{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.35);pointer-events:none}
-.ba .ba-knob{position:absolute;top:50%;left:var(--p,50%);width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--brun);font-size:20px;letter-spacing:6px;box-shadow:0 8px 24px rgba(0,0,0,.3);pointer-events:none}
-.ba .ba-tag{position:absolute;bottom:18px;padding:7px 14px;background:rgba(20,16,12,.55);color:#fff;font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;pointer-events:none;backdrop-filter:blur(4px)}
-.ba .ba-tag.l{left:18px}.ba .ba-tag.r{right:18px}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.ba input:focus-visible ~ .ba-knob{outline:2px solid var(--terra);outline-offset:3px}
-.dn{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,20px)}
-.dn figure{position:relative;margin:0;aspect-ratio:16/10;overflow:hidden;box-shadow:0 40px 80px -40px rgba(43,34,25,.55)}
-.dn img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
-.dn .ba-tag{position:absolute;left:16px;bottom:16px;padding:7px 14px;background:rgba(20,16,12,.55);color:#fff;font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
-.ba-note{font-size:13px;letter-spacing:.04em;color:#6b5a48;font-style:italic;margin-top:-30px}
-@media (max-width:760px){.dn{grid-template-columns:1fr}.ba{aspect-ratio:4/3}.ba .ba-knob{width:46px;height:46px;margin:-23px 0 0 -23px;font-size:16px}}
+/* avant / après, façon book */
+.slide-ba{background:var(--brun) url(img/lin-sombre.webp) 0 0/512px 512px;color:#f3ebdd;padding:clamp(90px,14vh,160px) 0;border-top:1px solid rgba(212,185,138,.22)}
+.slide-ba+.slide-ba{border-top:1px solid rgba(212,185,138,.22)}
+.slide-ba h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,5.2vw,84px);line-height:1.04;text-wrap:balance;max-width:18ch}
+.slide-ba h2 em{font-style:italic;color:var(--or-l)}
+.slide-ba .sub{font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.7vw,26px);color:rgba(243,235,221,.85);max-width:56ch;margin:22px 0 clamp(44px,7vh,80px)}
+.ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,26px)}
+.ba-pair figure{margin:0}
+.ba-pair .ph{position:relative;aspect-ratio:3/2;overflow:hidden;box-shadow:0 50px 90px -50px rgba(0,0,0,.8)}
+.ba-pair.wide .ph{aspect-ratio:16/10}
+.ba-pair .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.6s var(--ease)}
+.ba-pair .ph:hover img{transform:scale(1.035)}
+.ba-pair figcaption{display:flex;align-items:center;gap:14px;margin-top:18px;font-family:var(--sans);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--or-l)}
+.ba-pair figcaption::before{content:"";width:34px;height:1px;background:currentColor;opacity:.7}
+.ba-pair figure.after figcaption{color:#f3ebdd}
+.ba-pair figure.after .ph{outline:1px solid rgba(212,185,138,.55);outline-offset:8px}
+.slide-ba .txt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4vw;margin-top:clamp(40px,6vh,64px);align-items:end}
+.slide-ba .txt p{font-size:18px;color:rgba(243,235,221,.9);max-width:58ch}
+.slide-ba .note{font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(212,185,138,.85);text-align:right;line-height:1.9}
+@media (max-width:760px){.ba-pair{grid-template-columns:1fr;gap:34px}.slide-ba .txt{grid-template-columns:1fr}.slide-ba .note{text-align:left;font-size:10.5px;letter-spacing:.12em;-webkit-text-size-adjust:100%}.ba-pair figure.after .ph{outline-offset:5px}}
 </style>
 </head>
 <body>
@@ -757,44 +756,33 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
   </div>
 </section>
 
-<section class="ba-sec sand" id="demain">
+<section class="slide-ba" id="demain">
   <div class="wrap">
-    <h2 class="h2 rise">Le palais, <em>aujourd'hui et demain</em></h2>
-    <p class="ba-intro rise d1">Le parc et les façades tels qu'ils sont aujourd'hui, et ce qu'ils peuvent devenir dans un projet hôtelier. Faites glisser le curseur pour comparer.</p>
-
-    <div class="ba-item rise">
-      <h3>Le jardin devient la table d'été</h3>
-      <p>Tables nappées, fauteuils en fer forgé et parasols au pied de la façade : environ 120 couverts en plein air, de mai à octobre, au cœur du Carré d'Or.</p>
-      <div class="ba" style="--p:50%">
-        <img src="img/jardin-avant-1.jpg" alt="Le jardin du palais aujourd'hui" loading="lazy">
-        <img class="ba-after" src="img/jardin-apres-1.jpg" alt="Le jardin aménagé en terrasse de restaurant, projection" loading="lazy">
-        <span class="ba-tag l">Aujourd'hui</span><span class="ba-tag r">Projection</span>
-        <span class="ba-line"></span><span class="ba-knob">‹›</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Comparer le jardin aujourd'hui et en projection">
-      </div>
+    <h2 class="rise">Le jardin devient <em>la table d'été</em></h2>
+    <p class="sub rise d1">Le parc de 1&nbsp;100&nbsp;m² se transforme en terrasse de restaurant gastronomique, ouverte de mai à octobre.</p>
+    <div class="ba-pair">
+      <figure class="from-l"><div class="ph" data-view="img/jardin-avant-1.jpg" data-cap="Avant · le jardin aujourd'hui"><img src="img/jardin-avant-1.jpg" alt="Le jardin du palais aujourd'hui" loading="lazy"></div><figcaption>Avant · état actuel</figcaption></figure>
+      <figure class="after from-r d1"><div class="ph" data-view="img/jardin-apres-1.jpg" data-cap="Après · projection, visuel d'intention non contractuel"><img src="img/jardin-apres-1.jpg" alt="Le jardin aménagé en terrasse de restaurant, projection" loading="lazy"></div><figcaption>Après · projection</figcaption></figure>
     </div>
-
-    <div class="ba-item rise">
-      <h3>Une adresse gastronomique dans un parc</h3>
-      <p>L'allée et les massifs existants deviennent le décor du restaurant. Le palmier, les lauriers roses et les grands arbres sont conservés.</p>
-      <div class="ba" style="--p:50%">
-        <img src="img/jardin-avant-2.jpg" alt="L'allée du parc aujourd'hui" loading="lazy">
-        <img class="ba-after" src="img/jardin-apres-2.jpg" alt="L'allée du parc aménagée en restaurant, projection" loading="lazy">
-        <span class="ba-tag l">Aujourd'hui</span><span class="ba-tag r">Projection</span>
-        <span class="ba-line"></span><span class="ba-knob">‹›</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Comparer l'allée du parc aujourd'hui et en projection">
-      </div>
+    <div class="txt rise">
+      <p>Tables nappées, fauteuils en fer forgé, parasols et guirlandes au pied de la façade&nbsp;: 120 couverts en plein air, au cœur du Carré d'Or. Le palmier, les lauriers roses et les grands arbres sont conservés.</p>
+      <p class="note">Visuel d'intention, non contractuel<br>Aménagement à valider avec l'ABF</p>
     </div>
+  </div>
+</section>
 
-    <div class="ba-item rise">
-      <h3>De jour et de nuit</h3>
-      <p>Quelques projecteurs au pied des façades et sous les corniches suffisent à révéler la pierre et les céramiques.</p>
-      <div class="dn">
-        <figure><img src="img/palais-jour.jpg" alt="Le Palais Baréty de jour" loading="lazy"><span class="ba-tag">Aujourd'hui · de jour</span></figure>
-        <figure><img src="img/palais-nuit.jpg" alt="Le Palais Baréty mis en lumière de nuit, projection" loading="lazy"><span class="ba-tag">Projection · de nuit</span></figure>
-      </div>
+<section class="slide-ba">
+  <div class="wrap">
+    <h2 class="rise">Le Palais Baréty, <em>de jour et de nuit</em></h2>
+    <p class="sub rise d1">Une façade Belle Époque inscrite aux monuments historiques, faite pour être vue depuis la rue.</p>
+    <div class="ba-pair wide">
+      <figure class="from-l"><div class="ph" data-view="img/palais-jour.jpg" data-cap="Aujourd'hui · de jour"><img src="img/palais-jour.jpg" alt="Le Palais Baréty de jour" loading="lazy" style="object-position:50% 35%"></div><figcaption>Aujourd'hui · de jour</figcaption></figure>
+      <figure class="after from-r d1"><div class="ph" data-view="img/palais-nuit.jpg" data-cap="Projection · de nuit, mise en lumière non contractuelle"><img src="img/palais-nuit.jpg" alt="Le Palais Baréty mis en lumière de nuit, projection" loading="lazy" style="object-position:50% 40%"></div><figcaption>Projection · de nuit</figcaption></figure>
     </div>
-    <p class="ba-note">Visuels d'intention, non contractuels. Aménagements et mise en lumière à valider avec l'Architecte des Bâtiments de France.</p>
+    <div class="txt rise">
+      <p>Quelques projecteurs au pied des façades et sous les corniches suffisent à révéler la pierre et les céramiques&nbsp;: voici le Palais Baréty de nuit.</p>
+      <p class="note">Visuel d'intention, mise en lumière projetée<br>Non contractuel · éclairage à valider avec l'ABF</p>
+    </div>
   </div>
 </section>
 
@@ -868,9 +856,6 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
 
 <div class="lb" id="lb" role="dialog" aria-modal="true"><button class="x" id="lbx">Fermer ✕</button><img id="lbimg" alt=""><div class="cap" id="lbcap"></div></div>
 
-<script>
-document.querySelectorAll('.ba').forEach(b=>{const r=b.querySelector('input');const set=()=>b.style.setProperty('--p',r.value+'%');r.addEventListener('input',set);set();});
-</script>
 <script>
 /* Vidéo des hauteurs de Nice : mettre ici le chemin (ex. "media/nice.mp4").
    Encodage conseillé pour un pilotage au défilement : H.264, une image clé par image (-g 1). */
