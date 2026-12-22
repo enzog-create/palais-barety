@@ -579,6 +579,24 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
 .slide-ba .txt p{font-size:18px;color:rgba(243,235,221,.9);max-width:58ch}
 .slide-ba .txt p.note{max-width:none;font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(212,185,138,.85);text-align:right;line-height:1.9}
 @media (max-width:760px){.ba-pair{gap:34px;width:100%;margin-left:0;transform:none}.slide-ba .txt{grid-template-columns:1fr}.slide-ba .txt p.note{max-width:none;text-align:left;font-size:10.5px;letter-spacing:.12em;-webkit-text-size-adjust:100%}.ba-pair figure.after .ph{outline-offset:5px}}
+/* le 5e étage, état actuel */
+.film-box.e5{cursor:pointer}.film-box.e5 video{object-fit:cover}
+.e5-chaps{display:grid;gap:clamp(90px,14vh,160px)}
+.e5-chap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:5vw;align-items:center}
+.e5-chap:nth-child(even)>.e5-lead{order:2}
+.e5-lead .tilt,.e5-more .tilt{aspect-ratio:3/4}
+.e5-lead .tilt.carre{aspect-ratio:1}
+.e5-lead .tilt.carre img{object-position:50% 100%}
+.e5-chap h3{font-family:var(--display);font-weight:400;font-size:clamp(34px,3.8vw,60px);line-height:1.08;letter-spacing:-.01em}
+.e5-chap h3 em{color:var(--terra)}
+.e5-chap p{margin:22px 0 38px;font-size:17px;color:#3e3227;max-width:50ch}
+.e5-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.e5-more.deux{grid-template-columns:repeat(2,minmax(0,1fr))}
+.e5-note{margin-top:clamp(50px,8vh,90px);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#6b5a48}
+@media (max-width:900px){.e5-chap{grid-template-columns:minmax(0,1fr);gap:34px}.e5-chap:nth-child(even)>.e5-lead{order:0}.e5-chap p{margin-bottom:28px}
+.e5-more,.e5-more.deux{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -4.5vw;padding:0 4.5vw;scroll-padding:0 4.5vw;scrollbar-width:none}.e5-more::-webkit-scrollbar{display:none}
+.e5-more .tilt{flex:0 0 66vw;scroll-snap-align:start}}
+@media (max-width:760px){.film-box.e5{width:min(86vw,calc(82vh*9/16));width:min(86vw,calc(82svh*9/16));aspect-ratio:9/16}}
 </style>
 </head>
 <body>
@@ -590,6 +608,7 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
     <li><a href="#histoire">Histoire</a></li>
     <li><a href="#actif">L'actif</a></li>
     <li><a href="#carre-dor">Le Carré d'Or</a></li>
+    <li><a href="#etage-5">Le 5e étage</a></li>
     <li><a href="#potentiel">Potentiel</a></li>
   </ul>
   <a href="#contact" class="cta" data-form>Nous contacter</a>
@@ -791,6 +810,75 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
         <li><b>L'appartement du Dr Baréty</b>Environ 230&nbsp;m² au premier étage, inscrit, avec ses plafonds moulurés et peints.</li>
       </ul>
     </div>
+  </div>
+</section>
+
+<!-- ═════════ LE 5e ÉTAGE, ÉTAT ACTUEL ═════════ -->
+<section class="film" id="etage-5">
+  <div class="wrap">
+    <h2 class="rise">Le 5e étage, <em>aujourd’hui</em></h2>
+    <p class="sub rise d1">De grands volumes, des décors Belle Époque et le soleil de Nice par les hautes portes-fenêtres.</p>
+  </div>
+  <div class="film-box e5 rise">
+    <video id="e5Vid" muted loop playsinline preload="none" aria-label="Film du 5e étage du Palais Baréty"></video>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="wrap">
+    <div class="e5-chaps">
+      <article class="e5-chap">
+        <figure class="e5-lead rise"><div class="tilt" data-view="img/etage5/grand-salon.jpg" data-cap="5e étage · Le grand salon"><img src="img/etage5/grand-salon.jpg" width="1512" height="2016" alt="Le grand salon, 5e étage du Palais Baréty" loading="lazy"></div></figure>
+        <div>
+          <h3 class="rise">Les <em>salons</em></h3>
+          <p class="rise d1">Deux salons en enfilade, ouverts sur le balcon par de hautes portes-fenêtres. Rosaces et corniches sculptées, cheminées de marbre, parquet en point de Hongrie&nbsp;: les décors sont en place.</p>
+          <div class="e5-more">
+            <div class="tilt" data-view="img/etage5/grand-salon-fenetres.jpg" data-cap="5e étage · Les portes-fenêtres du grand salon"><img src="img/etage5/grand-salon-fenetres.jpg" width="1512" height="2016" alt="Les portes-fenêtres du grand salon, 5e étage du Palais Baréty" loading="lazy"></div>
+            <div class="tilt" data-view="img/etage5/enfilade.jpg" data-cap="5e étage · L’enfilade des salons"><img src="img/etage5/enfilade.jpg" width="1512" height="2016" alt="L’enfilade des salons, 5e étage du Palais Baréty" loading="lazy"></div>
+            <div class="tilt" data-view="img/etage5/second-salon.jpg" data-cap="5e étage · Le second salon"><img src="img/etage5/second-salon.jpg" width="1512" height="2016" alt="Le second salon, 5e étage du Palais Baréty" loading="lazy"></div>
+            <div class="tilt" data-view="img/etage5/second-salon-balcon.jpg" data-cap="5e étage · Le second salon, côté balcon"><img src="img/etage5/second-salon-balcon.jpg" width="1512" height="2016" alt="Le second salon, côté balcon, 5e étage du Palais Baréty" loading="lazy"></div>
+            <div class="tilt" data-view="img/etage5/cheminee-marbre.jpg" data-cap="5e étage · La cheminée de marbre blanc"><img src="img/etage5/cheminee-marbre.jpg" width="1512" height="2016" alt="La cheminée de marbre blanc, 5e étage du Palais Baréty" loading="lazy"></div>
+            <div class="tilt" data-view="img/etage5/second-salon-moulures.jpg" data-cap="5e étage · Corniches et boiseries"><img src="img/etage5/second-salon-moulures.jpg" width="1512" height="2016" alt="Corniches et boiseries, 5e étage du Palais Baréty" loading="lazy"></div>
+          </div>
+        </div>
+      </article>
+      <article class="e5-chap">
+        <figure class="e5-lead rise"><div class="tilt carre" data-view="img/etage5/verriere.jpg" data-cap="5e étage · La pièce à la verrière"><img src="img/etage5/verriere.jpg" width="1512" height="2016" alt="La pièce à la verrière, 5e étage du Palais Baréty" loading="lazy"></div></figure>
+        <div>
+          <h3 class="rise">La pièce <em>à la verrière</em></h3>
+          <p class="rise d1">Au bout de la galerie, une grande baie vitrée baigne de lumière un parquet en point de Hongrie, sous un plafond à poutres moulurées.</p>
+          <div class="e5-more">
+            <div class="tilt" data-view="img/etage5/vers-la-verriere.jpg" data-cap="5e étage · L’entrée de la pièce à la verrière"><img src="img/etage5/vers-la-verriere.jpg" width="1512" height="2016" alt="L’entrée de la pièce à la verrière, 5e étage du Palais Baréty" loading="lazy"></div>
+            <div class="tilt" data-view="img/etage5/couloir.jpg" data-cap="5e étage · Le couloir"><img src="img/etage5/couloir.jpg" width="1512" height="2016" alt="Le couloir, 5e étage du Palais Baréty" loading="lazy"></div>
+            <div class="tilt" data-view="img/etage5/vers-la-piece-angle.jpg" data-cap="5e étage · Vers la pièce d’angle"><img src="img/etage5/vers-la-piece-angle.jpg" width="1512" height="2016" alt="Vers la pièce d’angle, 5e étage du Palais Baréty" loading="lazy"></div>
+          </div>
+        </div>
+      </article>
+      <article class="e5-chap">
+        <figure class="e5-lead rise"><div class="tilt" data-view="img/etage5/piece-angle.jpg" data-cap="5e étage · La pièce d’angle"><img src="img/etage5/piece-angle.jpg" width="1512" height="2016" alt="La pièce d’angle, 5e étage du Palais Baréty" loading="lazy"></div></figure>
+        <div>
+          <h3 class="rise">La pièce <em>d’angle</em></h3>
+          <p class="rise d1">Deux portes-fenêtres, deux orientations&nbsp;: les arbres de la rue d’un côté, les palmiers de l’autre. Le soleil traverse la pièce jusqu’à la cheminée.</p>
+          <div class="e5-more deux">
+            <div class="tilt" data-view="img/etage5/porte-fenetre-rue.jpg" data-cap="5e étage · La porte-fenêtre côté rue"><img src="img/etage5/porte-fenetre-rue.jpg" width="1512" height="2016" alt="La porte-fenêtre côté rue, 5e étage du Palais Baréty" loading="lazy"></div>
+            <div class="tilt" data-view="img/etage5/porte-fenetre-palmiers.jpg" data-cap="5e étage · La porte-fenêtre côté palmiers"><img src="img/etage5/porte-fenetre-palmiers.jpg" width="1512" height="2016" alt="La porte-fenêtre côté palmiers, 5e étage du Palais Baréty" loading="lazy"></div>
+          </div>
+        </div>
+      </article>
+      <article class="e5-chap">
+        <figure class="e5-lead rise"><div class="tilt" data-view="img/etage5/facade-peinte.jpg" data-cap="5e étage · Les fresques de la façade, depuis le balcon"><img src="img/etage5/facade-peinte.jpg" width="1512" height="2016" alt="Les fresques de la façade, depuis le balcon, 5e étage du Palais Baréty" loading="lazy"></div></figure>
+        <div>
+          <h3 class="rise">Le balcon <em>et les vues</em></h3>
+          <p class="rise d1">Sous l’avant-toit, les fresques de la façade se touchent presque de la main. En face, les toits de Nice, les platanes et les palmiers.</p>
+          <div class="e5-more">
+            <div class="tilt" data-view="img/etage5/vue-rue.jpg" data-cap="5e étage · La vue côté rue"><img src="img/etage5/vue-rue.jpg" width="1512" height="2016" alt="La vue côté rue, 5e étage du Palais Baréty" loading="lazy"></div>
+            <div class="tilt" data-view="img/etage5/vue-arbres.jpg" data-cap="5e étage · Les arbres et la rue"><img src="img/etage5/vue-arbres.jpg" width="1512" height="2016" alt="Les arbres et la rue, 5e étage du Palais Baréty" loading="lazy"></div>
+            <div class="tilt" data-view="img/etage5/vue-palmiers.jpg" data-cap="5e étage · La vue sur les palmiers"><img src="img/etage5/vue-palmiers.jpg" width="1512" height="2016" alt="La vue sur les palmiers, 5e étage du Palais Baréty" loading="lazy"></div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="e5-note">Photographies de l’état actuel, sans retouche</p>
   </div>
 </section>
 
@@ -1075,6 +1163,17 @@ v.addEventListener('timeupdate',()=>{if(v.duration)pr.style.width=(v.currentTime
 v.addEventListener('ended',()=>{v.currentTime=0;userPaused=true;sync();});
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.5){if(!userPaused){v.preload='auto';play();}}else if(!v.paused){v.pause();}}),{threshold:[0,.5,1]}).observe(v);
 sync();})();
+</script>
+<script>
+/* film du 5e étage : version verticale sur téléphone, chargée seulement à l'approche */
+(()=>{const v=document.getElementById('e5Vid');if(!v)return;
+const mq=matchMedia('(max-width:760px)'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let paused=reduce,near=false;
+const pose=()=>{const n='img/etage5/film'+(mq.matches?'-vertical':'');v.poster=n+'-poster.jpg';v.src=n+'.mp4';if(near&&!paused)v.play().catch(()=>{});};
+mq.addEventListener('change',pose);pose();
+v.addEventListener('click',()=>{paused=!v.paused;v.paused?v.play().catch(()=>{}):v.pause();});
+new IntersectionObserver(es=>es.forEach(e=>{near=e.isIntersecting;if(near){if(!paused)v.play().catch(()=>{});}else v.pause();}),{threshold:.35}).observe(v);
+})();
 </script>
 </body>
 </html>
