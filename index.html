@@ -398,13 +398,8 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
 .permit-note{margin-top:30px;text-transform:none;letter-spacing:0;font-style:italic;font-family:var(--serif);font-size:17px}
 @media (max-width:900px){.gallery .card,.gallery .card.w{flex:0 0 82vw;width:82vw;height:min(60svh,110vw)}.gallery .card img,.gallery .card.w img{width:100%;object-fit:cover}.gal-nav button{width:46px;height:46px}}
 
-.destins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4vw}
-.destins article{padding:48px 0 10px;border-top:1px solid rgba(43,34,25,.3)}
-.destins h3{font-family:var(--display);font-weight:400;font-size:clamp(34px,3.4vw,52px);line-height:1.1;margin-bottom:22px}
-.destins p{font-size:17px;color:#3e3227;max-width:52ch}
-.destins .aside{margin-top:18px;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--terra)}
 .closing{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:end}
-@media (max-width:900px){.destins,.closing{grid-template-columns:1fr}}
+@media (max-width:900px){.closing{grid-template-columns:1fr}}
 
 /* ——— intermèdes plein écran ——— */
 .interlude{position:relative;min-height:88vh;min-height:88svh;display:flex;align-items:flex-end;overflow:hidden;color:#fff}
@@ -521,44 +516,11 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
 .film-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18);z-index:1}
 .film-bar i{display:block;height:100%;width:0;background:var(--or-l)}
 @media (max-width:760px){.film-box{width:100%}.film-ctl{right:10px;bottom:10px;gap:6px}.film-ctl button{height:34px;padding:0 11px;font-size:10px;letter-spacing:.12em}.film-ctl .lbl{display:none}}
-/* programme par niveau */
-.niv-sec{padding:clamp(90px,13vh,150px) 0;border-top:1px solid rgba(43,34,25,.15)}
-.niv-sec .lead{font-family:var(--serif);font-size:clamp(19px,1.5vw,23px);color:#3e3227;max-width:58ch;margin:24px 0 clamp(50px,7vh,80px)}
-.niv-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(30px,4vw,70px);align-items:start}
-.niv{display:grid;grid-template-columns:clamp(120px,15vw,210px) minmax(0,1fr);row-gap:0}
-.niv .row{display:contents}
-.niv .bd{position:relative;height:clamp(62px,7.6vh,78px);background:#f1e8d8;border:1px solid rgba(107,74,54,.5);border-top:none;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:clamp(18px,1.6vw,24px);color:var(--brun);transition:background .5s var(--ease),color .5s var(--ease)}
-.niv .bd::before{content:"";position:absolute;inset:14px 12px 12px;background:repeating-linear-gradient(90deg,transparent 0 6%,rgba(107,74,54,.2) 6% 11%,transparent 11% 16.66%);border-radius:6px 6px 0 0;pointer-events:none}
-.niv .bd>span{position:relative;background:#f1e8d8;padding:0 10px;line-height:1.2}
-.niv .roof .bd>span{background:none}
-.niv .under .bd>span{background:#d7c7aa}
-.niv .row:hover .bd>span,.niv .row.on .bd>span{background:var(--brun)}
-.niv .roof .bd{clip-path:polygon(0 100%,100% 100%,88% 0,12% 0);border:none;background:#cdb995;color:var(--brun)}
-.niv .row:nth-child(2) .bd{border-top:1px solid rgba(107,74,54,.5)}
-.niv .ground .bd::after{content:"";position:absolute;left:-18px;right:-18px;bottom:-3px;height:3px;background:var(--brun)}
-.niv .under .bd{background:repeating-linear-gradient(135deg,#dccdb2 0 6px,#d2c1a3 6px 12px);border:1px dashed rgba(107,74,54,.6);margin-top:12px}
-.niv .under .bd::before,.niv .roof .bd::before{display:none}
-.niv .tx{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 92px 52px;gap:18px;align-items:center;padding:0 0 0 clamp(16px,2vw,30px);border-bottom:1px solid rgba(43,34,25,.14);transition:background .5s var(--ease)}
-.niv .under .tx{margin-top:12px}
-.niv .tx b{font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--brun)}
-.niv .tx span{color:#3e3227;font-size:16.5px;line-height:1.45}
-.niv .tx i{font-style:normal;text-align:right;font-size:15px;color:#6b5a48;white-space:nowrap}
-.niv .tx em{font-style:normal;text-align:right;font-family:var(--display);font-size:26px;color:var(--terra)}
-.niv .row:hover .bd,.niv .row.on .bd{background:var(--brun);color:#f3ebdd}
-.niv .row:hover .tx,.niv .row.on .tx{background:rgba(107,74,54,.08)}
-.niv .tot{grid-column:1/-1;display:grid;grid-template-columns:clamp(120px,15vw,210px) minmax(0,150px) minmax(0,1fr) 92px 52px;gap:18px;align-items:center;margin-top:14px;padding:16px 0;border-top:2px solid var(--brun)}
-.niv .tot b{grid-column:2;font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-.niv .tot span{font-size:15px;color:#6b5a48}
-.niv .tot i{font-style:normal;text-align:right;font-weight:500}
-.niv .tot em{font-style:normal;text-align:right;font-family:var(--display);font-size:30px;color:var(--terra)}
-.niv-legend{display:flex;gap:26px;margin-top:10px;font-size:13px;color:#6b5a48;padding-left:2px}
-.niv-cards{display:grid;gap:16px}
-.niv-cards div{background:var(--brun) url(img/lin-sombre.webp) 0 0/512px 512px;color:#f3ebdd;padding:28px 26px}
-.niv-cards b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(40px,3.4vw,52px);line-height:1}
-.niv-cards span{display:block;margin-top:12px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--or-l);line-height:1.7}
-.niv-note{margin-top:clamp(36px,5vh,56px);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8a7760}
-@media (max-width:980px){.niv-grid{grid-template-columns:1fr}.niv-cards{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:700px){.niv{grid-template-columns:78px minmax(0,1fr)}.niv .bd{height:auto;min-height:64px;font-size:16px}.niv .tx{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0 10px 14px}.niv .tx b{grid-column:1/-1;font-size:11.5px}.niv .tx span{font-size:15px}.niv .tx i{grid-column:1;text-align:left;font-size:13.5px}.niv .tx em{grid-column:2;grid-row:2/4;font-size:24px}.niv .tot{grid-template-columns:78px minmax(0,1fr) auto;gap:4px 12px}.niv .tot b{grid-column:2}.niv .tot span{grid-column:2}.niv .tot i{grid-column:2;text-align:left}.niv .tot em{grid-column:3;grid-row:1/4}.niv-cards{grid-template-columns:1fr}}
+/* l'ancien permis, seul */
+.permis-sec{padding:clamp(70px,11vh,120px) 0}
+.permis-sec .permis{margin:0 auto;max-width:980px;padding:clamp(28px,3.4vw,46px) clamp(24px,3.6vw,52px);gap:clamp(16px,3.6vw,52px)}
+.permis-sec .permis b{font-size:clamp(28px,3vw,42px);line-height:1.1}
+.permis-sec .permis span{font-size:18px;line-height:1.6}
 /* avant / après, façon book */
 .slide-ba{background:var(--brun) url(img/lin-sombre.webp) 0 0/512px 512px;color:#f3ebdd;padding:clamp(90px,14vh,160px) 0;border-top:1px solid rgba(212,185,138,.22)}
 .slide-ba+.slide-ba{border-top:1px solid rgba(212,185,138,.22)}
@@ -890,7 +852,7 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
       <button type="button" data-pas="1" aria-label="Photo suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </div>
-  <p class="wrap expo-note">Photographies de l’état actuel, sans retouche.</p>
+  <p class="wrap expo-note">Photographies de l’état actuel. Parquets présentés nettoyés, images retouchées.</p>
 </section>
 
 <!-- ═════════ III · POTENTIEL ═════════ -->
@@ -902,48 +864,9 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
   </div>
 </section>
 
-<section class="pad">
+<section class="permis-sec">
   <div class="wrap">
-    <div class="destins">
-      <article class="rise">
-        <h3>Résidences de prestige</h3>
-        <p>Grandes hauteurs sous plafond, toits-terrasses ouverts à 360°, jardins privatifs en rez-de-parc et une villa indépendante, «&nbsp;Le Petit Palais&nbsp;». </p>
-        <div class="permis"><b>Juillet 2020</b><span>Un permis de construire a été délivré pour <strong>28 logements</strong>, dans le respect des éléments inscrits&nbsp;: la preuve que le palais peut se réinventer.</span></div>
-        <p class="aside">Le régime fiscal «&nbsp;Monuments historiques&nbsp;» peut bénéficier aux propriétaires-bailleurs.</p>
-      </article>
-      <article class="rise d1">
-        <h3>Hôtel-palais</h3>
-        <p>Une adresse au cœur du Carré d'Or, un parc d'environ 1&nbsp;100&nbsp;m², des toits ouverts sur la mer et les collines, 24 places de parking en sous-sol à quelques mètres et un récit de monument historique&nbsp;: le profil rare d'un boutique-hôtel 4 ou 5 étoiles.</p>
-        <p class="aside">Une destination hôtelière est envisageable, dans le cadre d'un certificat d'urbanisme opérationnel.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="niv-sec" id="programme">
-  <div class="wrap">
-    <h2 class="h2 rise">Le programme <em>par niveau</em></h2>
-    <p class="lead rise d1">Dans l'hypothèse hôtelière&nbsp;: les chambres dans les étages, le restaurant au jardin, le spa au sous-sol.</p>
-    <div class="niv-grid">
-      <div class="rise">
-        <div class="niv">
-      <div class="row roof"><div class="bd"><span>5e</span></div><div class="tx"><b>5e étage et combles</b><span>Dernier étage, toits-terrasses à 360°</span><i>195,7 m²</i><em>5</em></div></div>
-      <div class="row "><div class="bd"><span>4e</span></div><div class="tx"><b>4e étage</b><span>Chambres et suites, balcon filant</span><i>458,9 m²</i><em>12</em></div></div>
-      <div class="row "><div class="bd"><span>3e</span></div><div class="tx"><b>3e étage</b><span>Chambres et suites</span><i>465,8 m²</i><em>12</em></div></div>
-      <div class="row "><div class="bd"><span>2e</span></div><div class="tx"><b>2e étage</b><span>Chambres et suites</span><i>481,5 m²</i><em>12</em></div></div>
-      <div class="row "><div class="bd"><span>1er</span></div><div class="tx"><b>1er étage</b><span>Suite historique inscrite (≈ 230 m²) et chambres</span><i>485,0 m²</i><em>9</em></div></div>
-      <div class="row ground"><div class="bd"><span>RDC</span></div><div class="tx"><b>Rez-de-chaussée</b><span>Réception, bar, restaurant, cuisine · ouvert sur le parc</span><i>421,6 m²</i><em>–</em></div></div>
-      <div class="row under"><div class="bd"><span>SS</span></div><div class="tx"><b>Sous-sol</b><span>Spa de 200 m², lingerie, réserves, locaux techniques</span><i>452,4 m²</i><em>–</em></div></div>
-          <div class="tot"><b>Total</b><span>Hors parc, terrasses et parkings</span><i>3&nbsp;000 m²</i><em>50</em></div>
-        </div>
-      </div>
-      <div class="niv-cards rise d1">
-        <div><b>≈ 42 m²</b><span>Surface brute par clé, étages 1 à 5</span></div>
-        <div><b>1&nbsp;100 m²</b><span>Parc&nbsp;: terrasse d'été d'environ 120 couverts</span></div>
-        <div><b>24 places</b><span>Parking en sous-sol, à côté du palais, à quelques mètres · service voiturier</span></div>
-      </div>
-    </div>
-    <p class="niv-note">Répartition indicative, à valider par l'architecte et l'ABF · surfaces non contractuelles</p>
+    <div class="permis rise"><b>Juillet 2020</b><span>Un permis de construire a été délivré pour <strong>28 logements</strong>, dans le respect des éléments inscrits&nbsp;: la preuve que le palais peut se réinventer.</span></div>
   </div>
 </section>
 
@@ -1157,7 +1080,6 @@ const NICE_VIDEO = null;
 
 })();
 </script>
-<script>document.querySelectorAll(".niv .row").forEach(r=>r.addEventListener("click",()=>{document.querySelectorAll(".niv .row.on").forEach(x=>x!==r&&x.classList.remove("on"));r.classList.toggle("on")}));</script>
 <script>
 (()=>{const v=document.getElementById('filmVid');if(!v)return;
 const P='M8 5v14l11-7z',Z='M6 5h4v14H6zM14 5h4v14h-4z',ON='M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z',OFF='M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z';
