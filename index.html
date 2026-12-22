@@ -511,7 +511,7 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
 .film{background:var(--brun) url(img/lin-sombre.webp) 0 0/512px 512px;color:#f3ebdd;padding:clamp(70px,11vh,130px) 0 clamp(80px,12vh,140px)}
 .film h2{font-family:var(--display);font-weight:400;font-size:clamp(36px,4.4vw,70px);line-height:1.05;text-align:center}
 .film h2 em{font-style:italic;color:var(--or-l)}
-.film .sub{font-family:var(--serif);font-style:italic;font-size:clamp(18px,1.5vw,23px);color:rgba(243,235,221,.82);text-align:center;margin:16px auto clamp(34px,5vh,56px);max-width:52ch}
+.film .sub{text-wrap:balance;font-family:var(--serif);font-style:italic;font-size:clamp(18px,1.5vw,23px);color:rgba(243,235,221,.82);text-align:center;margin:16px auto clamp(34px,5vh,56px);max-width:52ch}
 .film-box{position:relative;width:min(94vw,calc((100vh - 150px)*16/9),1700px);margin:0 auto;aspect-ratio:16/9;background:#1b1510;box-shadow:0 60px 120px -50px rgba(0,0,0,.85);overflow:hidden}
 .film-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;cursor:pointer}
 .film-ctl{position:absolute;right:16px;bottom:16px;display:flex;gap:10px;z-index:2}
@@ -602,7 +602,12 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
 .e5-chap p{margin:22px 0 38px;font-size:17px;color:#3e3227;max-width:50ch}
 .e5-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .e5-more.deux{grid-template-columns:repeat(2,minmax(0,1fr))}
+.e5-lead .tilt.paysage{aspect-ratio:1932/1375}
+.dark .e5-chap h3{color:var(--canson)}.dark .e5-chap h3 em{color:var(--or-l)}
+.dark .e5-chap p{color:rgba(243,235,221,.86)}
+.dark .e5-voir{border-color:var(--or-l);color:var(--canson)}.dark .e5-voir:hover{background:var(--or-l);color:var(--brun-d)}
 .e5-note{margin-top:clamp(50px,8vh,90px);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#6b5a48}
+.dark .e5-note{color:var(--or-l)}
 @media (max-width:900px){.e5-chap{grid-template-columns:minmax(0,1fr);gap:34px}.e5-chap:nth-child(even)>.e5-lead{order:0}.e5-chap p{margin-bottom:28px}
 .e5-more,.e5-more.deux{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -4.5vw;padding:0 4.5vw;scroll-padding:0 4.5vw;scrollbar-width:none}.e5-more::-webkit-scrollbar{display:none}
 .e5-more .tilt{flex:0 0 66vw;scroll-snap-align:start}}
@@ -617,7 +622,7 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
     <li><a href="#histoire">Histoire</a></li>
     <li><a href="#actif">L'actif</a></li>
     <li><a href="#carre-dor">Le Carré d'Or</a></li>
-    <li><a href="#etage-5">Le dernier étage</a></li>
+    <li><a href="#etage-1">Les étages</a></li>
     <li><a href="#potentiel">Potentiel</a></li>
   </ul>
   <a href="#contact" class="cta" data-form>Nous contacter</a>
@@ -652,10 +657,11 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
 <!-- ═════════ VIDÉO ═════════ -->
 <section class="film" id="film">
   <div class="wrap">
-    <h2 class="rise">Le palais <em>en deux films</em></h2>
-    <p class="sub rise d1">Le parc et les décors du premier étage, puis la lumière du dernier.</p>
+    <h2 class="rise">Le palais <em>en trois films</em></h2>
+    <p class="sub rise d1">La façade et le parc, les décors du premier étage, la lumière du dernier.</p>
     <div class="film-tabs rise d1" role="group" aria-label="Choisir le film">
-      <button type="button" data-film="palais" aria-pressed="true"><b>Le palais et le premier étage</b><span>1 min 04</span></button>
+      <button type="button" data-film="palais" aria-pressed="true"><b>Le palais</b><span>1 min 04</span></button>
+      <button type="button" data-film="premier" aria-pressed="false"><b>Le premier étage</b><span>40 s</span></button>
       <button type="button" data-film="etage" aria-pressed="false"><b>Le dernier étage</b><span>40 s</span></button>
     </div>
   </div>
@@ -826,6 +832,52 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
   </div>
 </section>
 
+<!-- ═════════ LE PREMIER ÉTAGE, ÉTAT ACTUEL ═════════ -->
+<section class="pad dark on-dark" id="etage-1">
+  <div class="wrap">
+    <div class="hist-head e5-head">
+      <h2 class="h2 from-l d1">Le premier étage, <em>aujourd’hui</em></h2>
+      <div class="rise d2">
+        <p class="lead">L’étage du docteur Baréty&nbsp;: des salons d’apparat aux plafonds peints et moulurés, dans un appartement inscrit aux monuments historiques.</p>
+        <button type="button" class="e5-voir" data-voir="premier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Voir le film</button>
+      </div>
+    </div>
+    <div class="e5-chaps">
+      <article class="e5-chap">
+        <figure class="e5-lead rise"><div class="tilt" data-view="img/etage1/salon-dore.jpg" data-cap="1er étage · Le salon doré"><img src="img/etage1/salon-dore.jpg" width="1932" height="2576" alt="Le salon doré, premier étage du Palais Baréty" loading="lazy"></div></figure>
+        <div>
+          <h3 class="rise">Le salon <em>doré</em></h3>
+          <p class="rise d1">Des murs couverts de ramages d’or, des boiseries sombres, une cheminée de marbre veiné et des portes-fenêtres ouvertes sur la verdure&nbsp;: la pièce d’apparat a gardé tout son décor.</p>
+          <div class="e5-more deux">
+            <div class="tilt" data-view="img/etage1/salon-dore-fenetres.jpg" data-cap="1er étage · Le salon doré, vers les fenêtres"><img src="img/etage1/salon-dore-fenetres.jpg" width="1932" height="2576" alt="Le salon doré, vers les fenêtres, premier étage du Palais Baréty" loading="lazy"></div>
+            <div class="tilt" data-view="img/etage1/salon-dore-jardin.jpg" data-cap="1er étage · La cheminée et la porte-fenêtre"><img src="img/etage1/salon-dore-jardin.jpg" width="1932" height="2576" alt="La cheminée et la porte-fenêtre, premier étage du Palais Baréty" loading="lazy"></div>
+          </div>
+        </div>
+      </article>
+      <article class="e5-chap">
+        <figure class="e5-lead rise"><div class="tilt" data-view="img/etage1/plafond-caissons.jpg" data-cap="1er étage · Le plafond à caissons peints"><img src="img/etage1/plafond-caissons.jpg" width="1932" height="2576" alt="Le plafond à caissons peints, premier étage du Palais Baréty" loading="lazy"></div></figure>
+        <div>
+          <h3 class="rise">Un plafond <em>bleu et or</em></h3>
+          <p class="rise d1">Un octogone peint d’entrelacs, une frise en écailles dorées et une couronne de caissons bleu nuit. Au centre, un culot sculpté et doré. Il faut lever les yeux, et y rester un moment.</p>
+          <div class="e5-more">
+            <div class="tilt" data-view="img/etage1/plafond-octogone.jpg" data-cap="1er étage · L’octogone peint"><img src="img/etage1/plafond-octogone.jpg" width="1846" height="2462" alt="L’octogone peint, premier étage du Palais Baréty" loading="lazy"></div>
+            <div class="tilt" data-view="img/etage1/plafond-rosace.jpg" data-cap="1er étage · Entrelacs et culot doré"><img src="img/etage1/plafond-rosace.jpg" width="1932" height="2576" alt="Entrelacs et culot doré, premier étage du Palais Baréty" loading="lazy"></div>
+            <div class="tilt" data-view="img/etage1/caisson-bleu.jpg" data-cap="1er étage · Un caisson bleu"><img src="img/etage1/caisson-bleu.jpg" width="1060" height="1413" alt="Un caisson bleu, premier étage du Palais Baréty" loading="lazy"></div>
+          </div>
+        </div>
+      </article>
+      <article class="e5-chap">
+        <figure class="e5-lead rise"><div class="tilt paysage" data-view="img/etage1/grand-salon.jpg" data-cap="1er étage · Le grand salon"><img src="img/etage1/grand-salon.jpg" width="1932" height="1375" alt="Le grand salon, premier étage du Palais Baréty" loading="lazy"></div></figure>
+        <div>
+          <h3 class="rise">Le grand <em>salon</em></h3>
+          <p class="rise d1">Changement de ton&nbsp;: des murs clairs, une rosace foisonnante, des corniches ciselées et une cheminée de marbre blanc sculpté. Deux portes l’ouvrent sur le salon doré.</p>
+        </div>
+      </article>
+    </div>
+    <p class="e5-note">Photographies de l’état actuel, sans retouche</p>
+  </div>
+</section>
+
 <!-- ═════════ LE DERNIER ÉTAGE, ÉTAT ACTUEL ═════════ -->
 <section class="pad sand" id="etage-5">
   <div class="wrap">
@@ -833,7 +885,7 @@ footer{background:var(--brun);color:rgba(228,214,191,.6);padding:50px 4.5vw;disp
       <h2 class="h2 from-l d1">Le dernier étage, <em>aujourd’hui</em></h2>
       <div class="rise d2">
         <p class="lead">Au 5e étage, sous les toits&nbsp;: de grands volumes, des décors Belle Époque et le soleil de Nice par les hautes portes-fenêtres.</p>
-        <button type="button" class="e5-voir" id="e5Voir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Voir le film</button>
+        <button type="button" class="e5-voir" data-voir="etage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Voir le film</button>
       </div>
     </div>
     <div class="e5-chaps">
@@ -1164,13 +1216,13 @@ document.getElementById('filmSnd').addEventListener('click',()=>{v.muted=!v.mute
 document.getElementById('filmFs').addEventListener('click',()=>{const b=v.parentElement;if(document.fullscreenElement){document.exitFullscreen();}else if(b.requestFullscreen){b.requestFullscreen();}else if(v.webkitEnterFullscreen){v.webkitEnterFullscreen();}});
 ['play','pause','volumechange'].forEach(e=>v.addEventListener(e,sync));
 v.addEventListener('timeupdate',()=>{if(v.duration)pr.style.width=(v.currentTime/v.duration*100)+'%';});
-/* deux films, un seul lecteur : le second s'enchaîne après le premier */
-const FILMS={palais:['img/visite-palais.mp4','img/visite-poster.jpg','Vidéo de visite du Palais Baréty'],etage:['img/dernier-etage.mp4','img/dernier-etage-poster.jpg','Film du dernier étage du Palais Baréty']};
+/* trois films, un seul lecteur : ils s'enchaînent */
+const FILMS={palais:['img/visite-palais.mp4','img/visite-poster.jpg','Vidéo de visite du Palais Baréty'],premier:['img/premier-etage.mp4','img/premier-etage-poster.jpg','Film du premier étage du Palais Baréty'],etage:['img/dernier-etage.mp4','img/dernier-etage-poster.jpg','Film du dernier étage du Palais Baréty']};
 const tabs=[...document.querySelectorAll('[data-film]')];let film='palais';
 const choose=k=>{if(k!==film){film=k;v.pause();v.poster=FILMS[k][1];v.src=FILMS[k][0];v.setAttribute('aria-label',FILMS[k][2]);pr.style.width='0';tabs.forEach(t=>t.setAttribute('aria-pressed',t.dataset.film===k));}userPaused=false;play();};
 tabs.forEach(t=>t.addEventListener('click',()=>choose(t.dataset.film)));
-document.getElementById('e5Voir').addEventListener('click',()=>{v.parentElement.scrollIntoView({block:'center',behavior:'auto'});choose('etage');});
-v.addEventListener('ended',()=>{if(film==='palais'&&!document.fullscreenElement){choose('etage');return;}v.currentTime=0;userPaused=true;sync();});
+document.querySelectorAll('[data-voir]').forEach(b=>b.addEventListener('click',()=>{v.parentElement.scrollIntoView({block:'center',behavior:'auto'});choose(b.dataset.voir);}));
+v.addEventListener('ended',()=>{const k=Object.keys(FILMS),n=k[k.indexOf(film)+1];if(n&&!document.fullscreenElement){choose(n);return;}v.currentTime=0;userPaused=true;sync();});
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.5){if(!userPaused){v.preload='auto';play();}}else if(!v.paused){v.pause();}}),{threshold:[0,.5,1]}).observe(v);
 sync();})();
 </script>
