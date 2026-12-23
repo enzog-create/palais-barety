@@ -463,14 +463,14 @@ $$('[data-view]').forEach(e=>e.addEventListener('click',()=>ouvre(e.dataset.view
 /* photos qui défilent : l'éventail tourne en rond ; le défilement seul s'arrête sur la dernière photo et le dit */
 $$('[data-expo]').forEach(sec=>{
   const sc=$('.expo-scene',sec),F=$$('figure',sc),I=F.map(f=>f.firstElementChild),n=F.length,der=n-1,leg=$('.expo-leg',sec),rg=$('input',sec),main=$('.expo-main',sec),compte=$('.expo-tete p',sec),finE=$('.expo-fin',sec),[bg,bd]=$$('[data-pas]',sec);
-  let pos=calme?0:-1.7,cible=0,vu=false,raf=0,actif=-1,w=1,touche=0,survol=false,tl=0,t0=0,drag=null,bouge=false;
+  let entree=true,pos=calme?0:-1.7,cible=0,vu=false,raf=0,actif=-1,w=1,touche=0,survol=false,tl=0,t0=0,drag=null,bouge=false;
   const mod=x=>((x%n)+n)%n,ecart=i=>{const d=mod(i-pos);return d>n/2?d-n:d},mesure=()=>{w=F[0].offsetWidth};
   function peindre(){
     for(let i=0;i<n;i++){const d=ecart(i),a=Math.abs(d),s=Math.sign(d),st=F[i].style;if(a>3.6){st.visibility='hidden';continue}
       const p=Math.min(a,1),q=Math.max(a-1,0);st.visibility='';st.zIndex=100-Math.round(a*10);
       st.transform=`translate3d(${s*(p*w*.9+q*w*.6)}px,0,${-p*150-q*130}px) rotateY(${-s*(p*27+Math.min(q,1)*5)}deg)`;
       st.setProperty('--o',(p*.34+Math.min(q,2)*.2).toFixed(3));I[i].style.transform=`translateX(${(-s*Math.min(a,2)*3.5).toFixed(2)}%) scale(${(1+p*.09).toFixed(4)})`}
-    const k=mod(Math.round(pos));if(k!==actif){actif=k;legende(k)}if(!rg.matches(':active'))rg.value=mod(pos)>n-.5?0:Math.min(der,mod(pos))}
+    if(pos>-.5)entree=false;const k=entree?0:mod(Math.round(pos));if(k!==actif){actif=k;legende(k)}if(!rg.matches(':active'))rg.value=entree||mod(pos)>n-.5?0:Math.min(der,mod(pos))}
   function legende(k){compte.textContent=`${k+1} / ${n}`;finE.classList.toggle('on',k===der);rg.setAttribute('aria-valuetext',F[k].dataset.t);
     clearTimeout(tl);leg.classList.add('out');tl=setTimeout(()=>{leg.firstElementChild.textContent=F[k].dataset.t;leg.lastElementChild.textContent=F[k].dataset.d;leg.classList.remove('out')},calme?0:240)}
   function boucle(t){raf=0;const dt=Math.min(50,t-t0||16);t0=t;pos+=(cible-pos)*(calme?1:1-Math.exp(-dt/(drag?55:230)));if(Math.abs(cible-pos)<.0004)pos=cible;peindre();if(survole()||pos!==cible)relance()}
