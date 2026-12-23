@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Politique de confidentialité · Palais Baréty</title><meta name="description" content="Données recueillies par le site du Palais Baréty, usage, durée et droits."><meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://lepalaisbarety.com/confidentialite/"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e6d9c3">
+<style>
+@font-face{font-family:"Bodoni";src:url(../fonts/bodoni-moda-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Bodoni";src:url(../fonts/bodoni-moda-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Jost";src:url(../fonts/jost-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Jost";src:url(../fonts/jost-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+/* une seule couleur : le lin. L'encre sert au texte et aux boutons. */
+:root{--lin:#e6d9c3;--toile:var(--lin) url(../img/lin.webp) 0 0/512px 512px;--encre:#2b2620;--encre-2:#554c40;--trait:rgba(43,38,32,.24);
+  --titre:"Bodoni","Didot","Bodoni 72",Georgia,serif;--texte:"Jost","Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.19,1,.22,1);
+  --marge:max(20px,4.5vw);--barre:68px;--vide:clamp(76px,12vh,136px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--barre);scroll-behavior:smooth}
+body{background:var(--toile);color:var(--encre);font:400 18px/1.65 var(--texte);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+img,svg,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+::selection{background:var(--encre);color:var(--lin)}
+:focus-visible{outline:2px solid var(--encre);outline-offset:4px}
+h1,h2,h3{font-family:var(--titre);font-weight:400;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(38px,5.2vw,82px);line-height:1.05}
+.large{width:min(1320px,calc(100vw - 2*var(--marge)));margin:0 auto}
+.vide{padding:var(--vide) 0}
+.chapo{font-size:clamp(19px,1.5vw,23px);line-height:1.6;color:var(--encre-2);max-width:56ch}
+.mention{font-size:15px;line-height:1.5;color:var(--encre-2)}
+.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 32px;border:1px solid var(--encre);border-radius:3px;background:var(--encre);color:#f6efe2;font:500 18px/1 var(--texte);white-space:nowrap;cursor:pointer;transition:background .3s,color .3s}
+.bouton.clair{background:var(--lin);color:var(--encre);border-color:var(--lin)}
+.bouton.trait{background:none;color:var(--encre)}
+@media (hover:hover){.bouton:hover{background:#f6efe2;color:var(--encre)}.bouton.clair:hover,.bouton.trait:hover{background:var(--encre);color:#f6efe2}}
+.js .monte{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform 1.1s var(--ease)}
+.js .monte.vu{opacity:1;transform:none}
+
+
+.barre{position:sticky;top:0;z-index:10;height:var(--barre);padding:0 var(--marge);display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--toile);border-bottom:1px solid var(--trait)}
+.nom{font-family:var(--titre);font-size:25px;line-height:1;white-space:nowrap}.barre .bouton{min-height:44px;padding:0 20px;font-size:17px}
+main{width:min(760px,calc(100vw - 2*var(--marge)));margin:0 auto;padding:clamp(44px,8vh,88px) 0}
+h1{font-size:clamp(38px,5vw,62px);line-height:1.06}main>p:first-of-type{margin-top:18px;color:var(--encre-2)}
+h2{font-size:clamp(27px,2.8vw,36px);line-height:1.15;margin:52px 0 14px;scroll-margin-top:calc(var(--barre) + 24px)}h3{font:500 18px/1.5 var(--texte);letter-spacing:0;margin:22px 0 2px}
+main p+p{margin-top:.8em}main a{border-bottom:1px solid var(--encre)}
+dl{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:8px 26px}dt{color:var(--encre-2)}dd{overflow-wrap:anywhere}
+ul{list-style:none}li{padding:5px 0 5px 22px;position:relative}li::before{content:"";position:absolute;left:2px;top:17px;width:6px;height:6px;border-radius:50%;background:var(--encre)}
+footer{border-top:1px solid var(--trait);padding:24px var(--marge) 32px;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;color:var(--encre-2)}footer a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:560px){dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="barre"><a class="nom" href="/">Palais Baréty</a><a class="bouton trait" href="/">Retour au site</a></div>
+<main>
+<h1>Politique de confidentialité</h1>
+<p>Ce que nous faisons des informations que vous nous confiez, en clair.</p>
+<h2>Responsable</h2>
+<p>BARETY INVESTISSEMENT, SAS, 1, passage des Acacias, 75017 Paris, 107&nbsp;992&nbsp;588 RCS Paris. Contact&nbsp;: <a href="mailto:contact@lepalaisbarety.com">contact@lepalaisbarety.com</a>.</p>
+<h2>Ce que nous recueillons</h2>
+<p>Rien ne vous est demandé pour consulter le site. Si vous demandez le dossier, nous recevons ce que vous écrivez dans le formulaire&nbsp;:</p>
+<ul>
+<li><b style="font-weight:500">Obligatoire</b>&nbsp;: nom et prénom, adresse e-mail. Sans eux, nous ne pouvons pas vous répondre.</li>
+<li><b style="font-weight:500">Facultatif</b>&nbsp;: téléphone, société, fonction, pays de résidence, nature du projet, mode et horizon d’acquisition, conseil qui vous accompagne, précisions.</li>
+</ul>
+<p>Si vous nous écrivez par courriel, nous recevons votre adresse et le contenu de votre message.</p>
+<h2>Pourquoi</h2>
+<p>Uniquement pour répondre à votre demande, vous adresser un dossier nominatif et suivre nos échanges. Ce traitement repose sur votre consentement, donné en cochant la case du formulaire. Vos informations ne sont ni vendues, ni louées, ni utilisées pour de la publicité.</p>
+<h2>Qui y a accès</h2>
+<p>Les personnes chargées de votre demande pour le compte de la société, et les prestataires techniques suivants&nbsp;:</p>
+<ul>
+<li><b style="font-weight:500">Web3Forms</b> (Web3Creative, Inde) transmet le formulaire. Il fait lui-même appel à des prestataires, notamment Amazon Web Services et Cloudflare, qui peuvent traiter ces données hors de l’Union européenne. Son <a href="https://web3forms.com/dpa" rel="noopener">accord sur le traitement des données</a> prévoit les clauses contractuelles types de la Commission européenne.</li>
+<li><b style="font-weight:500">OVHcloud</b> (France) héberge notre messagerie.</li>
+<li><b style="font-weight:500">GitHub</b> (États-Unis) héberge le site et enregistre l’adresse IP des visiteurs pour des raisons de sécurité, selon sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">déclaration de confidentialité</a>.</li>
+</ul>
+<h2>Combien de temps</h2>
+<p>Trois ans au plus après notre dernier échange, puis vos informations sont supprimées. La copie technique conservée par Web3Forms expire au bout de trois ans au plus. Vous pouvez demander une suppression plus tôt.</p>
+<h2 id="cookies">Cookies</h2>
+<p>Ce site ne dépose aucun cookie et n’utilise ni mesure d’audience ni traceur publicitaire. C’est pourquoi aucun bandeau ne vous est présenté.</p>
+<h2>Vos droits</h2>
+<p>Vous pouvez demander l’accès à vos données, leur rectification, leur effacement, leur portabilité ou la limitation de leur usage, et retirer votre consentement à tout moment. Écrivez à <a href="mailto:contact@lepalaisbarety.com">contact@lepalaisbarety.com</a>&nbsp;: nous répondons dans un délai d’un mois.</p>
+<p>Si notre réponse ne vous convient pas, vous pouvez saisir la CNIL&nbsp;: <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">cnil.fr</a>, 3, place de Fontenoy, TSA 80715, 75334 Paris Cedex 07.</p>
+<p style="margin-top:52px;color:var(--encre-2)">Mis à jour le 23 décembre 2026.</p>
+</main>
+<footer><a href="/mentions-legales/">Mentions légales</a><a href="/mentions-legales/#conditions">Conditions d’utilisation</a><a href="/confidentialite/">Confidentialité</a></footer>
+</body></html>

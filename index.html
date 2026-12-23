@@ -24,7 +24,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://lepalaisbarety.com/#site","url":"https://lepalaisbarety.com/","name":"Palais Baréty","alternateName":"Palais Baréty — Site officiel du propriétaire","inLanguage":"fr-FR","publisher":{"@id":"https://lepalaisbarety.com/#owner"}},
-{"@type":"Organization","@id":"https://lepalaisbarety.com/#owner","name":"SAS Baréty Investissement","url":"https://lepalaisbarety.com/","logo":"https://lepalaisbarety.com/img/icon-512.png","email":"contact@lepalaisbarety.com","description":"Propriétaire du Palais Baréty."}
+{"@type":"Organization","@id":"https://lepalaisbarety.com/#owner","name":"SAS Barety Investissement","url":"https://lepalaisbarety.com/","logo":"https://lepalaisbarety.com/img/icon-512.png","email":"contact@lepalaisbarety.com","description":"Propriétaire du Palais Baréty."}
 ]}
 </script>
 <link rel="preload" as="image" href="img/accueil/palais-m.jpg" media="(max-width:760px),(max-aspect-ratio:1/1)">
@@ -179,6 +179,9 @@ h1{font-size:clamp(54px,7vw,128px);line-height:1}
 .contact .courriel{display:inline-block;margin-top:18px;border-bottom:1px solid var(--encre)}
 @media (max-width:900px){.contact .large{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:1px solid var(--trait);padding:26px var(--marge) 34px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;font-size:15px;color:var(--encre-2)}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}footer a,.fm-rgpd a{text-decoration:underline;text-decoration-color:var(--trait);text-underline-offset:4px}footer a:hover,.fm-rgpd a:hover{text-decoration-color:currentColor}
+.fm-rgpd{font-size:15px;line-height:1.5;color:var(--encre-2)}
+@media (max-width:760px){footer a{padding:8px 0}}
 
 /* visionneuse */
 .lb{position:fixed;inset:0;z-index:150;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;padding:76px 20px 24px;gap:16px;background:var(--toile);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
@@ -395,14 +398,14 @@ footer{border-top:1px solid var(--trait);padding:26px var(--marge) 34px;display:
     <h2 class="monte">Demander le dossier</h2>
     <div class="monte">
       <p class="chapo">Surfaces détaillées, historique du précédent permis et conditions sont réservés aux demandes qualifiées, dans un dossier nominatif et confidentiel.</p>
-      <p style="margin-top:18px">Chaque échange se noue directement avec le propriétaire, SAS Baréty Investissement, sans intermédiaire.</p>
+      <p style="margin-top:18px">Chaque échange se noue directement avec le propriétaire, SAS Barety Investissement, sans intermédiaire.</p>
       <button type="button" class="bouton" data-form>Demander le dossier</button><br>
       <a class="courriel" href="mailto:contact@lepalaisbarety.com">contact@lepalaisbarety.com</a>
     </div>
   </div>
 </section>
 
-<footer><span>Palais Baréty, 31, rue du Maréchal Joffre, 06000 Nice</span><span>Informations non contractuelles</span></footer>
+<footer><span>© 2026 Barety Investissement. Informations non contractuelles.</span><nav aria-label="Informations légales"><a href="mentions-legales/">Mentions légales</a><a href="mentions-legales/#conditions">Conditions d’utilisation</a><a href="confidentialite/">Confidentialité</a></nav></footer>
 
 <div class="fm" id="fm" role="dialog" aria-modal="true" aria-labelledby="fmTitle" hidden>
   <div class="fm-box">
@@ -427,6 +430,7 @@ footer{border-top:1px solid var(--trait);padding:26px var(--marge) 34px;display:
         <label class="full">Conseil accompagnant le projet <span>(notaire, avocat, banque)</span><input name="Conseil"></label>
         <label class="full">Précisions éventuelles<textarea name="Message" rows="3"></textarea></label>
         <label class="full fm-ok"><input type="checkbox" name="Consentement" value="Oui" required> J'accepte que ces informations soient utilisées uniquement pour répondre à ma demande. *</label>
+        <p class="full fm-rgpd">Barety Investissement traite ces données pour vous répondre. Vous pouvez les faire corriger ou supprimer à tout moment&nbsp;: <a href="confidentialite/" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
       </div>
       <p class="fm-err" id="fmErr" role="alert"></p>
       <button type="submit" class="fm-send" id="fmSend">Envoyer ma demande <span>→</span></button>
