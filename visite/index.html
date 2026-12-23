@@ -7,18 +7,20 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e6d9c3">
 <meta property="og:type" content="website"><meta property="og:url" content="https://lepalaisbarety.com/visite/"><meta property="og:title" content="Visite du Palais Baréty"><meta property="og:description" content="Tournez autour du palais, ouvrez les étages, entrez dans les pièces."><meta property="og:image" content="https://lepalaisbarety.com/visite/img/s-jardin.jpg"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
 <style>
-/* Une seule couleur, le lin, comme sur l'accueil ; l'encre sert au texte et aux boutons. L'image occupe tout l'écran ; quatre entrées, une seule action par vue. */
-@font-face{font-family:Bodoni;src:url(../fonts/bodoni-moda-latin-400-normal.woff2) format("woff2");font-display:swap}
+/* Lin et terracotta, comme sur l'accueil ; l'encre sert au texte courant. L'image occupe tout l'écran ; quatre entrées, une seule action par vue. */
+@font-face{font-family:"Gilda";src:url(../fonts/gilda-display-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0-2018,U+201A-FFFF}
+@font-face{font-family:"Gilda";src:url(../fonts/gilda-display-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+2019} /* à part : l'apostrophe n'est plus collée aux lettres */
+@font-face{font-family:"Cormorant";src:url(../fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2");font-style:italic;font-display:swap}
 @font-face{font-family:Jost;src:url(../fonts/jost-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Jost;src:url(../fonts/jost-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-:root{--lin:#e6d9c3;--toile:var(--lin) url(../img/lin.webp) 0 0/512px 512px;--encre:#2b2620;--clair:#f6efe2;--trait:rgba(43,38,32,.24);--barre:68px;--marge:max(20px,2.6vw)}
+:root{--lin:#e6d9c3;--toile:var(--lin) url(../img/lin.webp) 0 0/512px 512px;--encre:#2b2620;--terre:#9a4120;--clair:#f8f1e4;--trait:rgba(43,38,32,.24);--barre:68px;--marge:max(20px,2.6vw)}
 *{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}
 body{background:var(--toile);color:var(--encre);font:17px/1.5 Jost,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
-h1,h2{font-family:Bodoni,"Bodoni MT",Didot,Georgia,serif;font-weight:400;line-height:1.04;margin:0;text-wrap:balance}p{margin:0}
-button,.lien{font:500 17px/1.2 Jost,Arial,sans-serif;color:var(--encre);background:none;border:1px solid var(--encre);border-radius:3px;min-height:46px;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
-@media (hover:hover){button:hover,.lien:hover{background:var(--encre);color:var(--clair);border-color:var(--encre)}}
-button.fort{background:var(--encre);color:var(--clair);min-height:56px;padding:14px 30px;font-size:19px}@media (hover:hover){button.fort:hover{background:var(--clair);color:var(--encre)}}
-:focus-visible{outline:3px solid var(--encre);outline-offset:3px}[hidden]{display:none!important}
+h1,h2{font-family:Gilda,Didot,Georgia,serif;font-weight:400;color:var(--terre);line-height:1.04;margin:0;text-wrap:balance}p{margin:0}
+button,.lien{font:500 17px/1.2 Jost,Arial,sans-serif;color:var(--terre);background:none;border:1px solid var(--terre);border-radius:3px;min-height:46px;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+@media (hover:hover){button:hover,.lien:hover{background:var(--terre);color:var(--clair);border-color:var(--terre)}}
+button.fort{background:var(--terre);color:var(--clair);min-height:56px;padding:14px 30px;font-size:19px}@media (hover:hover){button.fort:hover{background:var(--clair);color:var(--terre)}}
+:focus-visible{outline:3px solid var(--terre);outline-offset:3px}[hidden]{display:none!important}
 #visite{position:relative;height:100vh;height:100dvh}
 #scene{position:absolute;inset:var(--barre) 0 76px;overflow:hidden;touch-action:none}
 #scene.tourne{cursor:grab}#scene.tourne.pris{cursor:grabbing}
@@ -28,19 +30,19 @@ button.fort{background:var(--encre);color:var(--clair);min-height:56px;padding:1
 #plan.entre{transition:transform .95s cubic-bezier(.6,0,.3,1)}
 #voile{display:none}
 header{position:absolute;left:0;right:0;top:0;height:var(--barre);padding:0 var(--marge);display:flex;gap:10px;align-items:center;background:var(--toile);border-bottom:1px solid var(--trait);z-index:3}
-header .logo{margin-right:auto;font:400 25px/1 Bodoni,Didot,Georgia,serif;color:inherit;text-decoration:none;white-space:nowrap}
+header .logo{margin-right:auto;display:flex;align-items:center;gap:12px;font:italic 400 27px/1 Cormorant,Garamond,Georgia,serif;color:var(--terre);text-decoration:none;white-space:nowrap}header .logo img{height:48px;width:auto}
 #b-info,#b-contact{border-color:transparent}
 #reperes button{position:absolute;left:0;top:0;padding:0 18px 0 5px;min-height:50px;border-radius:27px;gap:11px;background:var(--lin);border-color:var(--lin);white-space:nowrap}
 #reperes button img{width:40px;height:40px;border-radius:50%;object-fit:cover}
 #reperes button.cible{padding:0 20px}
-@media (hover:hover){#reperes button:hover{background:var(--encre);border-color:var(--encre)}}
+@media (hover:hover){#reperes button:hover{background:var(--terre);border-color:var(--terre)}}
 #reperes,#texte,#tourner,#b-nuit{transition:opacity .35s}
 .route #reperes,.route #texte,.route #tourner,.route #b-nuit{opacity:0;pointer-events:none}.route #reperes button,.route #tourner *{pointer-events:none}.route.allume #b-nuit{opacity:1;pointer-events:auto}
 #texte{position:absolute;left:var(--marge);bottom:100px;z-index:2;display:grid;gap:18px;justify-items:start;padding:20px 26px 22px;background:var(--toile);border-radius:3px}
 #texte h1{font-size:clamp(34px,4.2vw,64px)}
 #menu{position:absolute;left:0;right:0;padding:0 var(--marge);background:var(--toile);bottom:0;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--trait)}
 #menu button{background:none;border:0;border-radius:0;min-height:76px;font-size:19px;justify-content:flex-start;padding:0 8px 0 0;position:relative;text-align:left}
-#menu button::before{content:"";position:absolute;left:0;right:26px;top:-2px;height:3px;background:var(--encre);transform:scaleX(0);transform-origin:0 0;transition:transform .5s cubic-bezier(.3,0,.2,1)}
+#menu button::before{content:"";position:absolute;left:0;right:26px;top:-2px;height:3px;background:var(--terre);transform:scaleX(0);transform-origin:0 0;transition:transform .5s cubic-bezier(.3,0,.2,1)}
 #menu button[aria-current]::before{transform:none}
 @media (hover:hover){#menu button:hover{background:none;color:inherit}#menu button:hover::before{transform:none}}
 /* faire tourner */
@@ -49,16 +51,16 @@ header .logo{margin-right:auto;font:400 25px/1 Bodoni,Didot,Georgia,serif;color:
 #tourner div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
 #tourner button{background:none;border:0;padding:0;min-height:44px}@media (hover:hover){#tourner button:hover{background:none;color:inherit;text-decoration:underline;text-underline-offset:5px}}
 input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;margin:0;cursor:grab}
-input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--encre);border-radius:2px}input[type=range]::-moz-range-track{height:2px;background:var(--encre);border-radius:2px}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-14px;border-radius:50%;background:var(--encre);border:3px solid var(--clair)}
-input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--encre);border:3px solid var(--clair)}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--terre);border-radius:2px}input[type=range]::-moz-range-track{height:2px;background:var(--terre);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-14px;border-radius:50%;background:var(--terre);border:3px solid var(--clair)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--terre);border:3px solid var(--clair)}
 #charge{position:absolute;left:0;right:0;bottom:112px;text-align:center;z-index:3;font-size:18px;width:max-content;max-width:90vw;margin:0 auto;padding:10px 20px;background:var(--toile);border-radius:3px}
 #bande{display:none}
 /* téléphone : l'image en haut, les choix dessous */
 @media (max-aspect-ratio:1/1){
  #visite{display:grid;grid-template-rows:minmax(0,1fr) auto auto}
  #visite{padding-top:var(--barre)}#scene{position:relative;inset:auto}
- header{padding:0 14px;gap:2px}header .logo{font-size:22px}header button,header .lien{padding:8px 10px;font-size:16px;white-space:nowrap}#b-contact{display:none}
+ header{padding:0 14px;gap:2px}header .logo{font-size:23px;gap:8px}header .logo img{height:40px}header button,header .lien{padding:8px 10px;font-size:16px;white-space:nowrap}#b-contact{display:none}
  #texte{position:static;grid-row:2;padding:14px 16px 16px;background:none;gap:14px;min-height:214px;align-content:start;justify-items:stretch}#texte h1{font-size:clamp(34px,9.6vw,52px)}
  button.fort{width:100%}
  #bande{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scrollbar-width:none}
@@ -69,27 +71,28 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
  #tourner{position:absolute;left:16px;right:16px;width:auto;bottom:calc(214px + 60px + env(safe-area-inset-bottom) + 8px);padding:0 16px}#tourner p{display:none}
 }
 #menu i{font-style:normal}
+@media (max-width:374px){header .logo{font-size:0}header .logo img{height:42px}}
 @media (max-aspect-ratio:1/1),(max-height:520px){#reperes button:not(.cible){padding:0;width:50px}#reperes button:not(.cible) span{display:none}}
-@media (max-height:520px) and (min-aspect-ratio:1/1){html{--barre:56px}#scene{bottom:50px}#menu button{min-height:50px;font-size:17px}#texte{bottom:60px;gap:10px;padding:10px 16px 12px}#texte h1{font-size:28px}button.fort{min-height:46px;padding:8px 20px}#tourner{bottom:60px;padding:0 16px}#tourner p{display:none}}
+@media (max-height:520px) and (min-aspect-ratio:1/1){html{--barre:56px}header .logo img{height:42px}#scene{bottom:50px}#menu button{min-height:50px;font-size:17px}#texte{bottom:60px;gap:10px;padding:10px 16px 12px}#texte h1{font-size:28px}button.fort{min-height:46px;padding:8px 20px}#tourner{bottom:60px;padding:0 16px}#tourner p{display:none}}
 /* la pièce en photo */
 #piece{position:fixed;inset:0;z-index:6;background:var(--toile);display:grid;grid-template-columns:minmax(290px,30fr) 70fr;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}#piece.on{opacity:1;visibility:visible}
 #cadre{position:relative;overflow:hidden;touch-action:none;cursor:grab;order:2;background:#d8cab1}#cadre:active{cursor:grabbing}
 #cadre img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none;transition:opacity .35s}
 #cote{display:flex;flex-direction:column;gap:18px;padding:24px var(--marge) 30px;align-items:flex-start;overflow-y:auto}
 #cote h2{font-size:clamp(34px,3.6vw,58px);margin-top:auto}#p-note{font-size:16px;opacity:.86}#p-note:empty{display:none}
-.duo{display:flex;flex-wrap:wrap;gap:10px}#variantes:empty{display:none}#variantes button[aria-pressed=true]{background:var(--encre);color:var(--clair)}
+.duo{display:flex;flex-wrap:wrap;gap:10px}#variantes:empty{display:none}#variantes button[aria-pressed=true]{background:var(--terre);color:var(--clair)}
 @media (max-aspect-ratio:1/1){#piece{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}#cadre{order:0}#cote{padding:16px 16px calc(18px + env(safe-area-inset-bottom));gap:12px;max-height:48vh}#cote h2{font-size:32px;margin:0}#b-fermer{position:absolute;right:14px;top:14px;z-index:2;background:var(--lin);border-color:var(--lin)}}
 dialog{background:var(--toile);color:var(--encre);border:0;padding:24px var(--marge) 40px;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;overflow:auto;margin:0}
 dialog::backdrop{background:var(--lin)}dialog .tete{display:flex;gap:16px;justify-content:space-between;align-items:center;margin-bottom:26px}dialog h2{font-size:clamp(38px,4.6vw,66px)}
 #mur{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,44vw),1fr));gap:26px 18px}
 #mur button{padding:0;border:0;background:none;flex-direction:column;align-items:flex-start;gap:10px;font-size:18px;text-align:left}@media (hover:hover){#mur button:hover{background:none;color:inherit;text-decoration:underline;text-underline-offset:5px}}
 #mur img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
-#info{width:min(660px,calc(100vw - 24px));height:auto;max-height:88dvh;margin:auto;border:1px solid var(--trait);border-radius:4px;padding:26px max(18px,3vw)}#info::backdrop{background:rgba(43,38,32,.42)}#info h2{font-size:38px}#info h3{font:500 18px/1.3 Jost,Arial,sans-serif;margin:20px 0 2px}#info p+p{margin-top:12px}#info a{color:inherit}
+#info{width:min(660px,calc(100vw - 24px));height:auto;max-height:88dvh;margin:auto;border:1px solid var(--trait);border-radius:4px;padding:26px max(18px,3vw)}#info::backdrop{background:rgba(43,38,32,.42)}#info h2{font-size:38px}#info h3{font:500 18px/1.3 Jost,Arial,sans-serif;margin:20px 0 2px}#info p+p{margin-top:12px}#info a{color:var(--terre)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <main id="visite">
 <div id="scene" aria-label="Vue du palais"><div id="plan"><img id="fond" alt="Nice vue du ciel : la baie des Anges, la Promenade des Anglais et le palais au premier plan"><canvas id="tour" width="1600" height="900" aria-hidden="true"></canvas></div><div id="voile"></div><div id="reperes"></div></div>
-<header><a class="logo" id="logo" href="/" aria-label="Retour au site du palais">Palais Baréty</a><a class="lien" id="b-contact" href="/#contact">Contact</a><button id="b-info">À propos</button><button id="b-nuit">Voir de nuit</button></header>
+<header><a class="logo" id="logo" href="/" aria-label="Retour au site du palais"><img src="../img/embleme.svg" width="44" height="48" alt="">Palais Baréty</a><a class="lien" id="b-contact" href="/#contact">Contact</a><button id="b-info">À propos</button><button id="b-nuit">Voir de nuit</button></header>
 <div id="texte"><h1 id="t-titre" aria-live="polite">Palais Baréty</h1><button class="fort" id="b-suite">Visiter le palais</button><div id="bande"></div></div>
 <div id="tourner" hidden><p>Glissez pour tourner autour du palais</p><div><button data-t="0">Façade</button><input type="range" id="curseur" min="0" max="120" step="1" value="0" aria-label="Tourner autour du palais, de la façade au jardin"><button data-t="120">Jardin</button></div></div>
 <p id="charge" role="status" hidden></p>
@@ -111,9 +114,9 @@ const $=i=>document.getElementById(i),calme=matchMedia('(prefers-reduced-motion:
 const R='Parquet présenté nettoyé, image retouchée.',V='Visuel d’intention, non contractuel.',RE='Projection d’un futur restaurant. Visuel d’intention, non contractuel.';
 // photos : [fichier, titre, note, variantes [[bouton, fichier, note]]]
 const G={
- premier:[['premier-salon-dore','Le salon doré',R],['premier-salon-dore-fenetres','Le salon doré',R],['premier-salon-dore-jardin','Le salon doré, côté jardin',R],['premier-grand-salon','Le grand salon',R],['premier-grand-salon-jardin','Le grand salon, vers le jardin',R],['premier-grand-salon-fenetres','Les portes-fenêtres',R],['premier-cuisine','La cuisine','Cuisine présentée nettoyée et rafraîchie, image retouchée.'],['hall-palier','Le palier',''],['hall-escalier','L’escalier d’honneur',''],['premier-balcon-jardin','Le balcon','']],
+ premier:[['premier-salon-dore-droit','Le salon doré',R],['premier-salon-dore-fenetres','Le salon doré',R],['premier-salon-dore-jardin','Le salon doré, côté jardin',R],['premier-grand-salon','Le grand salon',R],['premier-grand-salon-jardin','Le grand salon, vers le jardin',R],['premier-grand-salon-fenetres','Les portes-fenêtres',R],['premier-cuisine','La cuisine','Cuisine présentée nettoyée et rafraîchie, image retouchée.'],['hall-palier','Le palier',''],['hall-escalier-jour','L’escalier d’honneur','Escalier présenté nettoyé, lumière reprise, image retouchée.'],['premier-balcon-jardin','Le balcon','']],
  dernier:[['dernier-piece-angle','La pièce d’angle',R],['dernier-porte-fenetre-palmiers','La porte des palmiers',R],['dernier-vue-palmiers','La vue',''],['dernier-verriere','La verrière',R],['dernier-grand-salon','Le grand salon',R],['dernier-grand-salon-fenetres','Le grand salon, face au ciel',R],['dernier-second-salon','Le second salon',R],['dernier-second-salon-balcon','Le second salon, vers le balcon',R],['dernier-facade-peinte','Les fresques',''],['dernier-vue-rue','Plein soleil','']],
- details:[['facade-jour','La façade','',[['Aujourd’hui','facade-jour',''],['Au crépuscule','facade-dore',V],['De nuit','facade-nuit',V]]],['detail-tetes','Les têtes de bœuf',''],['dernier-facade-peinte','Les fresques',''],['detail-verrieres','Les verrières','Vitres présentées nettoyées, image retouchée.'],['hall-hall','Le hall',''],['hall-escalier','L’escalier d’honneur',''],['hall-vitraux','La cage d’escalier',''],['premier-plafond-octogone','Le plafond bleu et or',''],['premier-plafond-caissons','Les caissons peints',''],['premier-caisson-bleu','Bleu nuit','']],
+ details:[['facade-jour','La façade','',[['Aujourd’hui','facade-jour',''],['Au crépuscule','facade-dore',V],['De nuit','facade-nuit',V]]],['detail-tetes','Les têtes de bœuf',''],['dernier-facade-peinte','Les fresques',''],['detail-verrieres','Les verrières','Vitres présentées nettoyées, image retouchée.'],['hall-hall','Le hall',''],['hall-escalier-jour','L’escalier d’honneur','Escalier présenté nettoyé, lumière reprise, image retouchée.'],['hall-vitraux','La cage d’escalier',''],['premier-plafond-octogone','Le plafond bleu et or',''],['premier-plafond-caissons','Les caissons peints',''],['premier-caisson-bleu','Bleu nuit','']],
  jardin:[['jardin-allee','Le jardin',''],['jardin-palmiers','Sous les palmiers','']],
  restaurant:[['restaurant-1','Un futur restaurant',RE,[['Projection','restaurant-1',RE],['Aujourd’hui','jardin-palmiers','']]],['restaurant-2','Un futur restaurant',RE,[['Projection','restaurant-2',RE],['Aujourd’hui','jardin-allee','']]]]
 };
