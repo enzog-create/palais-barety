@@ -75,13 +75,21 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 @media (max-aspect-ratio:1/1),(max-height:520px){#reperes button:not(.cible){padding:0;width:50px}#reperes button:not(.cible) span{display:none}}
 @media (max-height:520px) and (min-aspect-ratio:1/1){html{--barre:56px}header .logo img{height:42px}#scene{bottom:50px}#menu button{min-height:50px;font-size:17px}#texte{bottom:60px;gap:10px;padding:10px 16px 12px}#texte h1{font-size:28px}button.fort{min-height:46px;padding:8px 20px}#tourner{bottom:60px;padding:0 16px}#tourner p{display:none}}
 /* la pièce en photo */
-#piece{position:fixed;inset:0;z-index:6;background:var(--toile);display:grid;grid-template-columns:minmax(290px,30fr) 70fr;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}#piece.on{opacity:1;visibility:visible}
-#cadre{position:relative;overflow:hidden;touch-action:none;cursor:grab;order:2;background:#d8cab1}#cadre:active{cursor:grabbing}
-#cadre img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none;transition:opacity .35s}
-#cote{display:flex;flex-direction:column;gap:18px;padding:24px var(--marge) 30px;align-items:flex-start;overflow-y:auto}
-#cote h2{font-size:clamp(34px,3.6vw,58px);margin-top:auto}#p-note{font-size:16px;opacity:.86}#p-note:empty{display:none}
+#piece{position:fixed;inset:0;z-index:6;background:var(--toile);display:grid;grid-template-rows:minmax(0,1fr) auto;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}#piece.on{opacity:1;visibility:visible}
+#cadre{grid-area:1/1;position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#cadre.pris{cursor:grabbing}#cadre.loupe{cursor:zoom-out}
+#cadre figure{position:absolute;left:50%;top:50%;margin:0;background:#d8cab1 center/cover;overflow:hidden;backface-visibility:hidden;will-change:transform}
+#cadre img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;pointer-events:none}#cadre img.la{opacity:1}
+#cadre figure::after{content:"";position:absolute;inset:0;background:var(--lin);opacity:var(--v,0)}
+#cadre video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .18s;pointer-events:none}#cadre video.la{opacity:1}
+#b-ver{grid-area:1/1;align-self:end;justify-self:center;margin-bottom:22px;z-index:3;min-height:52px;padding:12px 26px;border-color:var(--clair);width:auto}
+#p-aide{position:absolute;left:0;right:0;top:18px;width:max-content;margin:0 auto;padding:9px 18px;background:var(--toile);border-radius:3px;font-size:17px;pointer-events:none;opacity:0;transition:opacity .6s}#p-aide.on{opacity:1}
+#cote{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 26px;align-items:center;padding:14px var(--marge) 16px;background:var(--toile);border-top:1px solid var(--trait)}
+#cote h2{font-size:clamp(27px,2.5vw,40px);line-height:1.12}#p-note{font-size:16px;line-height:1.4;opacity:.86}#p-note:empty{display:none}
 .duo{display:flex;flex-wrap:wrap;gap:10px}#variantes:empty{display:none}#variantes button[aria-pressed=true]{background:var(--terre);color:var(--clair)}
-@media (max-aspect-ratio:1/1){#piece{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}#cadre{order:0}#cote{padding:16px 16px calc(18px + env(safe-area-inset-bottom));gap:12px;max-height:48vh}#cote h2{font-size:32px;margin:0}#b-fermer{position:absolute;right:14px;top:14px;z-index:2;background:var(--lin);border-color:var(--lin)}}
+.fleches{grid-column:3}.fleches button{width:52px;height:52px;padding:0;justify-content:center}.fleches svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5}
+#b-fermer{position:absolute;right:16px;top:16px;z-index:3;background:var(--lin);border-color:var(--lin)}@media (hover:hover){#b-fermer:hover{background:var(--terre);border-color:var(--terre)}}
+@media (max-aspect-ratio:1/1){#cote{grid-template-columns:minmax(0,1fr) auto;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}#cote h2{font-size:27px}.fleches{grid-column:2;grid-row:1;flex-wrap:nowrap}#variantes{grid-column:1/-1;grid-row:2}#p-aide{top:auto;bottom:16px}}
+@media (max-height:520px) and (min-aspect-ratio:1/1){#cote{padding-block:7px}#cote h2{font-size:23px}#p-note{display:none}.fleches button{width:44px;height:44px}#p-aide{display:none}}
 dialog{background:var(--toile);color:var(--encre);border:0;padding:24px var(--marge) 40px;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;overflow:auto;margin:0}
 dialog::backdrop{background:var(--lin)}dialog .tete{display:flex;gap:16px;justify-content:space-between;align-items:center;margin-bottom:26px}dialog h2{font-size:clamp(38px,4.6vw,66px)}
 #mur{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,44vw),1fr));gap:26px 18px}
@@ -94,41 +102,41 @@ dialog::backdrop{background:var(--lin)}dialog .tete{display:flex;gap:16px;justif
 <div id="scene" aria-label="Vue du palais"><div id="plan"><img id="fond" alt="Nice vue du ciel : la baie des Anges, la Promenade des Anglais et le palais au premier plan"><canvas id="tour" width="1600" height="900" aria-hidden="true"></canvas></div><div id="voile"></div><div id="reperes"></div></div>
 <header><a class="logo" id="logo" href="/" aria-label="Retour au site du palais"><img src="../img/embleme.svg" width="44" height="48" alt="">Palais Baréty</a><a class="lien" id="b-contact" href="/#contact">Contact</a><button id="b-info">À propos</button><button id="b-nuit">Voir de nuit</button></header>
 <div id="texte"><h1 id="t-titre" aria-live="polite">Palais Baréty</h1><button class="fort" id="b-suite">Visiter le palais</button><div id="bande"></div></div>
-<div id="tourner" hidden><p>Glissez pour tourner autour du palais</p><div><button data-t="0">Façade</button><input type="range" id="curseur" min="0" max="120" step="1" value="0" aria-label="Tourner autour du palais, de la façade au jardin"><button data-t="120">Jardin</button></div></div>
+<div id="tourner" hidden><p>Glissez pour tourner autour du palais</p><div><button data-t="0">Façade</button><input type="range" id="curseur" min="0" max="240" step="1" value="0" aria-label="Tourner autour du palais, de la façade au jardin"><button data-t="240">Jardin</button></div></div>
 <p id="charge" role="status" hidden></p>
 <nav id="menu" aria-label="La visite"><button data-i="2"><span>Visite<i> du palais</i></span></button><button data-i="4">1er étage</button><button data-i="3">4e étage</button><button id="b-details">Détails<i>&nbsp;du palais</i></button></nav>
 </main>
-<section id="piece" aria-label="Photo"><div id="cadre"><img id="p-img" alt=""></div>
-<div id="cote"><button id="b-fermer">Fermer</button><h2 id="p-titre" tabindex="-1"></h2><div class="duo" id="variantes"></div><p id="p-note"></p><div class="duo"><button id="b-prec">Précédente</button><button id="b-suiv">Suivante</button></div></div></section>
+<section id="piece" aria-label="Photo"><div id="cadre"></div><button id="b-ver" class="fort" hidden>Déplier la véranda</button><p id="p-aide">Glissez pour regarder autour de vous</p>
+<div id="cote"><div><h2 id="p-titre" tabindex="-1"></h2><p id="p-note"></p></div><div class="duo" id="variantes"></div><div class="duo fleches"><button id="b-prec" aria-label="Regarder à gauche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="b-suiv" aria-label="Regarder à droite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div><button id="b-fermer">Fermer</button></section>
 <dialog id="details" aria-labelledby="ti-d"><div class="tete"><h2 id="ti-d">Détails du palais</h2><button data-ferme>Fermer</button></div><div id="mur"></div></dialog>
 <dialog id="info" aria-labelledby="ti-info"><div class="tete"><h2 id="ti-info">À propos</h2><button data-ferme>Fermer</button></div>
 <p>Palais Baréty, 31 rue du Maréchal Joffre, 06000 Nice. Édifié en 1898 par l’architecte Lucien Barbet, inscrit aux monuments historiques depuis 1994.</p>
 <p>SAS Barety Investissement. <a href="mailto:contact@lepalaisbarety.com">contact@lepalaisbarety.com</a></p>
 <h3>Réel</h3><p>Les pièces sont des photographies de l’état actuel. Certains parquets et la cuisine sont présentés nettoyés et rafraîchis, images retouchées.</p>
 <h3>Reconstitué</h3><p>Les vues extérieures, le tour du palais, la cour, le jardin et les étages ouverts sont des images de synthèse, d’après photos, plans et relevés. Les bâtiments voisins et une partie de la végétation sont simplifiés. Le décor des 2e et 3e étages, ainsi que celui des petites pièces et des couloirs du 4e, est supposé.</p>
-<h3>Projeté</h3><p>Le restaurant, le jardin aménagé, la mise en lumière et toutes les vues de nuit sont des visuels d’intention, non contractuels.</p>
+<h3>Projeté</h3><p>Le restaurant, la véranda rétractable, le jardin aménagé, la mise en lumière et toutes les vues de nuit sont des visuels d’intention, non contractuels.</p>
 <h3>Sources</h3><p>Immeubles : BD TOPO, IGN, Licence Ouverte. Bord de mer et arbres : © les contributeurs d’OpenStreetMap, ODbL.</p><p><a href="/mentions-legales/">Mentions légales</a>, <a href="/confidentialite/">confidentialité</a></p></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const R='Parquet présenté nettoyé, image retouchée.',V='Visuel d’intention, non contractuel.',RE='Projection d’un futur restaurant. Visuel d’intention, non contractuel.';
-// photos : [fichier, titre, note, variantes [[bouton, fichier, note]]]
+const R='Parquet présenté nettoyé, image retouchée.',V='Visuel d’intention, non contractuel.',RE='Projection d’un futur restaurant. Visuel d’intention, non contractuel.',VN='Mise en lumière projetée. Visuel d’intention, non contractuel.',VE='Ajout d’une véranda rétractable possible. Visuel d’intention, non contractuel.';
+// photos : [fichier, titre, note, variantes [[bouton, fichier, note]]], rangées de gauche à droite comme on tourne la tête dans chaque pièce
 const G={
- premier:[['premier-salon-dore-droit','Le salon doré',R],['premier-salon-dore-fenetres','Le salon doré',R],['premier-salon-dore-jardin','Le salon doré, côté jardin',R],['premier-grand-salon','Le grand salon',R],['premier-grand-salon-jardin','Le grand salon, vers le jardin',R],['premier-grand-salon-fenetres','Les portes-fenêtres',R],['premier-cuisine','La cuisine','Cuisine présentée nettoyée et rafraîchie, image retouchée.'],['hall-palier','Le palier',''],['hall-escalier-jour','L’escalier d’honneur','Escalier présenté nettoyé, lumière reprise, image retouchée.'],['premier-balcon-jardin','Le balcon','']],
- dernier:[['dernier-piece-angle','La pièce d’angle',R],['dernier-porte-fenetre-palmiers','La porte des palmiers',R],['dernier-vue-palmiers','La vue',''],['dernier-verriere','La verrière',R],['dernier-grand-salon','Le grand salon',R],['dernier-grand-salon-fenetres','Le grand salon, face au ciel',R],['dernier-second-salon','Le second salon',R],['dernier-second-salon-balcon','Le second salon, vers le balcon',R],['dernier-facade-peinte','Les fresques',''],['dernier-vue-rue','Plein soleil','']],
+ premier:[['premier-plafond-octogone','Le salon doré, le plafond',''],['premier-salon-dore-droit','Le salon doré',R],['premier-salon-dore-jardin','Le salon doré, côté jardin',R],['premier-salon-dore-fenetres','Le salon doré, vers les fenêtres',R],['premier-grand-salon-fenetres','Le grand salon, les portes-fenêtres',R],['premier-grand-salon-jardin','Le grand salon, vers le jardin',R],['premier-grand-salon','Le grand salon',R],['premier-cuisine','La cuisine','Cuisine présentée nettoyée et rafraîchie, image retouchée.'],['hall-palier','Le palier',''],['hall-escalier-jour','L’escalier d’honneur','Escalier présenté nettoyé, lumière reprise, image retouchée.'],['premier-balcon-jardin','Le balcon','']],
+ dernier:[['dernier-verriere','La verrière',R],['dernier-piece-angle','La pièce d’angle',R],['dernier-porte-fenetre-palmiers','La porte des palmiers',R],['dernier-vue-palmiers','La vue',''],['dernier-grand-salon-fenetres','Le grand salon, face au ciel',R],['dernier-grand-salon','Le grand salon',R],['dernier-second-salon','Le second salon',R],['dernier-second-salon-balcon','Le second salon, vers le balcon',R],['dernier-facade-peinte','Les fresques',''],['dernier-vue-rue','Plein soleil','']],
  details:[['facade-jour','La façade','',[['Aujourd’hui','facade-jour',''],['Au crépuscule','facade-dore',V],['De nuit','facade-nuit',V]]],['detail-tetes','Les têtes de bœuf',''],['dernier-facade-peinte','Les fresques',''],['detail-verrieres','Les verrières','Vitres présentées nettoyées, image retouchée.'],['hall-hall','Le hall',''],['hall-escalier-jour','L’escalier d’honneur','Escalier présenté nettoyé, lumière reprise, image retouchée.'],['hall-vitraux','La cage d’escalier',''],['premier-plafond-octogone','Le plafond bleu et or',''],['premier-plafond-caissons','Les caissons peints',''],['premier-caisson-bleu','Bleu nuit','']],
- jardin:[['jardin-allee','Le jardin',''],['jardin-palmiers','Sous les palmiers','']],
- restaurant:[['restaurant-1','Un futur restaurant',RE,[['Projection','restaurant-1',RE],['Aujourd’hui','jardin-palmiers','']]],['restaurant-2','Un futur restaurant',RE,[['Projection','restaurant-2',RE],['Aujourd’hui','jardin-allee','']]]]
+ jardin:[['jardin-allee','Le jardin','',[['De jour','jardin-allee',''],['De nuit','jardin-allee-nuit',VN]]],['jardin-palmiers','Sous les palmiers','',[['De jour','jardin-palmiers',''],['De nuit','jardin-palmiers-nuit',VN]]]],
+ restaurant:[['restaurant-1','Le jardin-restaurant',RE,[['De jour','restaurant-1',RE],['De nuit','restaurant-1-nuit',RE],['Aujourd’hui','jardin-palmiers','']]],['restaurant-2','Le jardin-restaurant',RE,[['De jour','restaurant-2',RE],['De nuit','restaurant-2-nuit',RE],['Aujourd’hui','jardin-allee','']]],['veranda-ouverte','Jardin-restaurant avec véranda',VE,[['De jour','veranda',VE],['De nuit','veranda-nuit',VE]]]]
 };
 // étapes : f = centre d'intérêt de l'image (0 à 1). Repères : [x %, y %, libellé, groupe, photo]
 const E=[
  {id:'baie',img:'s-baie',alt:'Nice vue du ciel : la baie des Anges, la Promenade des Anglais et le palais au premier plan',f:[.52,.5],h:'Palais Baréty',r:[[50.4,79.5,'Le palais','va',2]]},
  {id:'palais',img:'s-palais',alt:'Le Palais Baréty vu depuis l’angle de la rue du Maréchal Joffre',f:[.5,.45],h:'',r:[]},
  {id:'visite',nuit:'verrieres',img:'s-verrieres',alt:'Le Palais Baréty, vu de l’angle de la rue',f:[.5,.42],h:'Visite du palais',r:[]},
- {id:'etage',img:'s-etage',alt:'Le palais vu du ciel, toit soulevé : les pièces du quatrième étage',f:[.5,.48],h:'4e étage',r:[[67.8,44,'Pièce d’angle','dernier',0],[51.6,28.5,'Grand salon','dernier',4],[57.2,38.5,'Second salon','dernier',6],[52,62.5,'Verrière','dernier',3],[41.5,81,'Fresques','dernier',8]]},
- {id:'premier',img:'s-premier',alt:'Le premier étage du palais vu du ciel, étages supérieurs retirés',f:[.46,.46],h:'1er étage',r:[[66.5,41,'Salon doré','premier',0],[56.2,22.5,'Grand salon','premier',3],[43.6,71,'Cuisine','premier',6],[31,40.5,'Escalier','premier',8],[66,10.5,'Balcon','premier',9]]}
+ {id:'etage',img:'s-etage',alt:'Le palais vu du ciel, toit soulevé : les pièces du quatrième étage',f:[.5,.48],h:'4e étage',r:[[67.8,44,'Pièce d’angle','dernier',1],[51.6,28.5,'Grand salon','dernier',5],[57.2,38.5,'Second salon','dernier',6],[52,62.5,'Verrière','dernier',0],[41.5,81,'Fresques','dernier',8]]},
+ {id:'premier',img:'s-premier',alt:'Le premier étage du palais vu du ciel, étages supérieurs retirés',f:[.46,.46],h:'1er étage',r:[[66.5,41,'Salon doré','premier',1],[56.2,22.5,'Grand salon','premier',6],[43.6,71,'Cuisine','premier',7],[31,40.5,'Escalier','premier',9],[66,10.5,'Balcon','premier',10]]}
 ];
-const TOUR=[[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,[78.8,56.7],null,null,[79.9,58.6],[80.2,59.3],[80.5,59.9],[80.8,60.6],null,[81.2,62.0],[81.4,62.6],[81.5,63.3],null,[81.8,64.5],[81.8,65.2],[81.9,65.8],[81.9,66.3],[81.9,66.9],[81.9,67.5],[81.9,68.0],[81.8,68.5],[81.7,69.0],[81.6,69.5],[81.5,69.9],[81.4,70.4],[81.2,70.8],[81.1,71.2],[80.9,71.6],[80.7,72.0],[80.5,72.4],[80.2,72.8],[80.0,73.1],[79.7,73.4],[79.4,73.8],[79.2,74.1],[78.9,74.4],[78.5,74.7],[78.2,74.9],[77.9,75.2],[77.5,75.4],[77.1,75.6],[76.8,75.8],[76.4,76.0],[76.0,76.2],[75.6,76.3],[75.2,76.5],[74.9,76.6],[74.5,76.7],[74.1,76.8],[73.7,76.9],[73.4,76.9],[73.0,77.0],[72.7,77.0],[72.3,77.1],[72.0,77.1],[71.7,77.1],[71.4,77.1],[71.2,77.1],[70.9,77.1],[70.7,77.1],[70.5,77.1],[70.3,77.1],[70.2,77.1],[70.1,77.1],[70.0,77.1],[69.9,77.1],[69.8,77.1],[69.8,77.1]],[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,[72.1,67.9],[72.0,68.4],[71.9,68.9],[71.7,69.3],[71.5,69.8],[71.3,70.2],[71.1,70.6],[70.8,70.9],[70.6,71.3],[70.3,71.6],[70.0,71.9],[69.7,72.2],[69.4,72.4],[69.0,72.7],[68.7,72.9],[68.3,73.1],[68.0,73.3],[67.6,73.4],[67.2,73.6],[66.8,73.7],[66.4,73.8],[66.0,74.0],[65.6,74.1],[65.2,74.1],[64.8,74.2],[64.4,74.3],[63.9,74.3],[63.5,74.4],[63.1,74.4],[62.6,74.4],[62.2,74.5],[61.8,74.5],[61.3,74.4],[60.9,74.4],[60.5,74.4],[60.0,74.4],[59.6,74.3],[59.2,74.3],[58.8,74.2],[58.4,74.1],[58.0,74.1],[57.7,74.0],[57.3,73.9],[57.0,73.8],[56.7,73.7],[56.3,73.6],[56.1,73.6],[55.8,73.5],[55.5,73.4],[55.3,73.3],[55.1,73.2],[54.9,73.2],[54.7,73.1],[54.5,73.0],[54.4,73.0],[54.2,72.9],[54.1,72.9],[54.0,72.9],[54.0,72.8],[54.0,72.8],[53.9,72.8]]],TR=[['Le jardin','jardin',0],['Aperçu d’un restaurant','restaurant',0]];
+const TOUR=[[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,[75.78,68.63],[75.85,68.65],[75.91,68.67],[75.98,68.7],[76.04,68.73],[76.1,68.76],[76.16,68.8],[76.21,68.83],[76.27,68.87],[76.32,68.91],[76.37,68.96],[76.42,69.01],[76.47,69.06],[76.52,69.11],[76.56,69.16],[76.6,69.22],[76.64,69.28],[76.68,69.34],[76.72,69.4],[76.76,69.47],[76.79,69.54],[76.83,69.61],[76.86,69.68],[76.89,69.75],[76.92,69.83],[76.95,69.91],[76.97,69.99],[77.0,70.07],[77.02,70.16],[77.04,70.25],[77.06,70.33],[77.08,70.42],[77.09,70.52],[77.11,70.61],[77.12,70.71],[77.14,70.81],[77.15,70.91],[77.16,71.01],[77.17,71.11],[77.17,71.22],[77.18,71.32],[77.18,71.43],[77.18,71.54],[77.19,71.65],[77.19,71.76],[77.18,71.88],[77.18,71.99],[77.18,72.11],[77.17,72.23],[77.17,72.35],[77.16,72.47],[77.15,72.59],[77.14,72.71],[77.13,72.84],[77.11,72.96],[77.1,73.09],[77.08,73.21],[77.07,73.34],[77.05,73.47],[77.03,73.6],[77.01,73.73],[76.99,73.86],[76.97,73.99],[76.95,74.13],[76.92,74.26],[76.9,74.4],[76.88,74.55],[76.85,74.7],[76.83,74.85],[76.8,75.0],[76.78,75.16],[76.75,75.32],[76.72,75.49],[76.7,75.66],[76.67,75.83],[76.64,76.01],[76.61,76.19],[76.58,76.38],[76.55,76.57],[76.52,76.76],[76.49,76.96],[76.46,77.16],[76.43,77.37],[76.4,77.58],[76.37,77.79],[76.33,78.01],[76.3,78.23],[76.27,78.46],[76.23,78.69],[76.2,78.93],[76.16,79.17],[76.12,79.41],[76.09,79.66],[76.05,79.91],[76.01,80.17],[75.97,80.44],[75.93,80.7],[75.89,80.97],[75.85,81.25],[75.81,81.53],[75.76,81.82],[75.72,82.11],[75.67,82.41],[75.63,82.71],[75.58,83.01],[75.53,83.32],[75.48,83.64],[75.43,83.96],[75.38,84.29],[75.33,84.62],[75.28,84.95],[75.23,85.3],[75.17,85.64],[75.12,85.99],[75.06,86.35],[75.0,86.71],[74.94,87.08],[74.88,87.45],[74.82,87.83],[74.75,88.22],[74.69,88.61],[74.62,89.0],[74.56,89.4]],[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,[61.75,83.75],[61.52,83.84],[61.29,83.93],[61.07,84.03],[60.83,84.12],[60.6,84.21],[60.37,84.3],[60.13,84.39],[59.89,84.48],[59.65,84.57],[59.4,84.65],[59.16,84.74],[58.91,84.82],[58.66,84.9],[58.41,84.99],[58.15,85.06],[57.9,85.14],[57.64,85.22],[57.38,85.31],[57.12,85.39],[56.86,85.48],[56.59,85.57],[56.33,85.66],[56.06,85.75],[55.79,85.84],[55.52,85.94],[55.24,86.03],[54.97,86.13],[54.69,86.23],[54.42,86.34],[54.14,86.44],[53.85,86.55],[53.57,86.65],[53.29,86.76],[53.0,86.87],[52.71,86.98],[52.42,87.1],[52.13,87.21],[51.84,87.33],[51.54,87.44],[51.24,87.56],[50.95,87.68],[50.65,87.8],[50.34,87.92],[50.04,88.04],[49.74,88.17],[49.43,88.29],[49.12,88.42],[48.81,88.54],[48.5,88.67],[48.19,88.79],[47.88,88.92],[47.56,89.05],[47.24,89.18],[46.93,89.31],[46.61,89.43],[46.29,89.56],[45.97,89.69],[45.65,89.82],[45.32,89.95],[45.0,90.08],[44.67,90.21],[44.35,90.33],[44.02,90.46],[43.69,90.59],[43.36,90.71],[43.03,90.84],[42.7,90.96],[42.37,91.09],[42.04,91.21],[41.71,91.33],[41.38,91.45],[41.05,91.57],[40.72,91.68],[40.39,91.8],[40.05,91.91]],[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,[62.41,61.1],[62.44,61.05],[62.48,60.99],[62.51,60.94],[62.54,60.9],[62.57,60.85],[62.59,60.81],[62.62,60.77],[62.64,60.73],[62.66,60.69],[62.69,60.65],[62.7,60.62],[62.72,60.58],[62.74,60.55],[62.75,60.52],[62.77,60.5],[62.78,60.47],[62.79,60.45],[62.8,60.42],[62.81,60.4],[62.82,60.38],[62.82,60.37],[62.83,60.35],[62.83,60.33],[62.83,60.32],[62.84,60.31],[62.84,60.3],[62.83,60.29],[62.83,60.28],[62.83,60.27],[62.82,60.26],[62.82,60.26],[62.81,60.26],[62.8,60.25],[62.8,60.25],[62.79,60.25],[62.78,60.25],[62.76,60.25],[62.75,60.25],[62.74,60.26],[62.72,60.26],[62.71,60.27],[62.69,60.27],[62.68,60.28],[62.66,60.28],[62.64,60.29],[62.62,60.3],[62.6,60.31],[62.58,60.31],[62.56,60.32],[62.54,60.33],[62.52,60.34],[62.49,60.35],[62.47,60.36],[62.44,60.37],[62.42,60.38],[62.39,60.4],[62.37,60.41],[62.34,60.42],[62.32,60.43],[62.29,60.44],[62.26,60.45],[62.23,60.46],[62.2,60.47],[62.18,60.48],[62.15,60.5],[62.12,60.52],[62.09,60.53],[62.07,60.56],[62.04,60.58],[62.01,60.6],[61.98,60.63],[61.96,60.66],[61.93,60.69],[61.9,60.72],[61.87,60.75],[61.85,60.79],[61.82,60.82],[61.79,60.86],[61.77,60.91],[61.74,60.95],[61.72,60.99],[61.69,61.04],[61.66,61.09],[61.64,61.14],[61.61,61.19],[61.59,61.25],[61.57,61.31],[61.54,61.37],[61.52,61.43],[61.49,61.49],[61.47,61.55],[61.45,61.62],[61.43,61.69],[61.41,61.76],[61.38,61.83],[61.36,61.91],[61.34,61.98],[61.32,62.06],[61.3,62.14],[61.29,62.23],[61.27,62.31],[61.25,62.4],[61.23,62.49],[61.22,62.58],[61.2,62.67],[61.19,62.76],[61.17,62.86],[61.16,62.96],[61.15,63.06],[61.13,63.16],[61.12,63.27],[61.11,63.37],[61.1,63.48],[61.1,63.59],[61.09,63.71],[61.08,63.82],[61.08,63.94],[61.07,64.05],[61.07,64.17],[61.07,64.3],[61.06,64.42],[61.06,64.55]]],TR=[["Le jardin","jardin",0],["Le jardin-restaurant","restaurant",0],["Avec une véranda","restaurant",2]];
 let nuit=false,passe=false;const N=E.length,VIS=2;let cur=0,cible=0,route=false,pan=0,zoom=null,foc=[...E[0].f];
 const scene=$('scene'),plan=$('plan'),fond=$('fond'),vis=$('visite');
 const grand=()=>scene.clientWidth*Math.min(devicePixelRatio||1,2)>1500||scene.clientHeight*16/9*Math.min(devicePixelRatio||1,2)>1700;
@@ -139,7 +147,7 @@ function cadre(){
  const W=scene.clientWidth,H=scene.clientHeight,s=Math.max(W/16,H/9),w=s*16,h=s*9;
  const x=clamp(W/2-foc[0]*w+pan,W-w,0),y=clamp(H/2-foc[1]*h,H-h,0);pan=clamp(pan,W-w-(W/2-foc[0]*w),-(W/2-foc[0]*w));
  B={x,y,w,h};plan.style.width=w+'px';plan.style.height=h+'px';if(!zoom)plan.style.transform=`translate(${x}px,${y}px)`;
- const debout=innerHeight>=innerWidth,T=$('tourner'),carte=cur===VIS&&!T.hidden,bord=debout?0:W-T.offsetWidth-110,lim=H-(debout||H<330?84:140);
+ const debout=innerHeight>=innerWidth,T=$('tourner'),carte=cur===VIS&&!T.hidden,bord=debout?0:W-T.offsetWidth-110,lim=H-(debout||H<330?84:152);
  for(const b of $('reperes').children){const px=x+b.dataset.x*w/100;let py=y+b.dataset.y*h/100;if(carte&&px>bord)py=py>H+30?1e4:Math.min(py,lim); // jamais sous la barre de rotation
   b.style.transform=`translate(${px}px,${py}px) translate(-50%,-50%)`;b.style.visibility=b.dataset.x===''||py>H-24||py<26||px<24||px>W-24?'hidden':''}
 }
@@ -148,7 +156,7 @@ new ResizeObserver(cadre).observe(scene);
 const clips={},quali=grand()?1080:720;
 function charge(n){return clips[n]??=(async()=>{
  const o={k:0};clips['~'+n]=o;const r=await fetch(`clips/${n}-${quali}.mp4`);if(!r.ok)throw new Error(r.status);
- const tot=+r.headers.get('content-length')||{a:4.6e6,b:2.4e6,c:3.6e6,d:6e6,n:3.1e6}[n[0]]*(quali===1080?1:.54),L=[];let q=0;
+ const tot=+r.headers.get('content-length')||{a:4.6e6,b:2.4e6,c:3.6e6,d:6e6,n:3.1e6,t:5e6,v:4e6}[n[0]]*(quali===1080?1:.54),L=[];let q=0;
  if(r.body?.getReader){const g=r.body.getReader();for(;;){const{done,value}=await g.read();if(done)break;L.push(value);q+=value.length;o.k=Math.min(.99,q/tot)}}else L.push(await r.arrayBuffer());
  const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.disablePictureInPicture=true;v.src=URL.createObjectURL(new Blob(L,{type:'video/mp4'}));v.load();o.k=1;return v})().catch(e=>{delete clips[n];throw e})}
 const attend=ms=>new Promise(r=>setTimeout(r,ms));
@@ -196,7 +204,7 @@ async function bascule(){
  vis.classList.remove('allume');affiche();route=false;vis.classList.remove('route');avance();if(cur===VIS)trames();E.forEach((x,k)=>k!==cur&&image(x));if(cible!==cur)cible=cur;
 }
 $('b-nuit').onclick=bascule;
-function avance(){const q=[],m=nuit?'n':'';if(cur<FILMS)q.push(m+'abcd'[cur]+'-fwd');if(cur<2)q.push(m+'b-fwd');if(cur===2)q.push(m+'d-fwd');if(cur>2)q.push(m+'abcd'[cur-1]+'-rev');if(!nuit)q.push('n-'+(E[cur].nuit||E[cur].id));if(!calme)q.reduce((p,n)=>p.then(()=>charge(n)).catch(()=>{}),Promise.resolve())}
+function avance(){const q=[],m=nuit?'n':'';if(cur<FILMS)q.push(m+'abcd'[cur]+'-fwd');if(cur<2)q.push(m+'b-fwd');if(cur===2){const t='tour-'+M();q.push(t+'-salut',t+'-aller',t+'-retour',m+'d-fwd')}else if(cur<2)q.push('tour-'+M()+'-salut');if(cur>2)q.push(m+'abcd'[cur-1]+'-rev');if(!nuit)q.push('n-'+(E[cur].nuit||E[cur].id));if(!calme)q.reduce((p,n)=>p.then(()=>charge(n)).catch(()=>{}),Promise.resolve())}
 const menu=()=>[...document.querySelectorAll('#menu [data-i]')].forEach(b=>+b.dataset.i===(route?cible:cur)?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
 function affiche(){
  const e=E[cur],T=cur===VIS;$('t-titre').textContent=e.h;$('t-titre').hidden=!e.h;$('b-suite').hidden=cur>1;$('b-suite').textContent='Visiter le palais';$('b-nuit').textContent=nuit?'Voir de jour':'Voir de nuit';$('tourner').hidden=!T;scene.classList.toggle('tourne',T);menu();
@@ -208,40 +216,58 @@ function affiche(){
 $('menu').onclick=e=>{const b=e.target.closest('[data-i]');if(b){if(+b.dataset.i===cur&&cur===VIS)return vise(0);va(+b.dataset.i)}};
 $('b-suite').onclick=()=>va(VIS);
 
-// --- tourner autour du palais : 121 vues, de la façade au jardin, chargées de la plus utile à la plus fine
-const toile=$('tour'),cx=toile.getContext('2d'),NT=120,vues={j:[],n:[]},lance={};let tt=0,tv=0,ta=0,montre1=false;
-// un seul paquet par ambiance : les vues y sont rangées de 60 en 60, puis 30, 15… et s'affichent dès qu'elles arrivent
-async function trames(){const m=nuit?'n':'j';if(lance[m])return;lance[m]=true;try{
+// --- tourner autour du palais : 241 vues, de la façade au jardin. Un seul paquet par ambiance, rangé de la vue la plus utile à la plus fine ;
+// seules les vues proches de celle qu'on regarde sont dépliées en mémoire, d'avance et hors du fil principal, pour que le geste reste fluide
+const toile=$('tour'),cx=toile.getContext('2d'),NT=240,vues={j:[],n:[]},pretes={j:new Map,n:new Map},encours=new Set,lance={},M=()=>nuit?'n':'j';let tt=0,tv=0,ta=0,sens=1,montre1=false,joue=null,peinte='';
+async function trames(){const m=M();if(lance[m])return;lance[m]=true;try{
  const r=await fetch(`tour/${m}${grand()?'':'-m'}.bin`);if(!r.ok)throw 0;const g=r.body.getReader();let b=new Uint8Array(1<<20),n=0,T=null,k=0,p=0;
  for(;;){const{done,value}=await g.read();if(done)break;if(n+value.length>b.length){const c=new Uint8Array(Math.max(b.length*2,n+value.length));c.set(b.subarray(0,n));b=c}b.set(value,n);n+=value.length;
   const d=new DataView(b.buffer);if(!T&&n>=4){const N=d.getUint32(0,true);if(n>=4+N*8){T=[];for(let i=0;i<N;i++)T.push([d.getUint32(4+i*8,true),d.getUint32(8+i*8,true)]);p=4+N*8}}
-  while(T&&k<T.length&&n>=p+T[k][1]){const[i,l]=T[k++],im=new Image;im.src=URL.createObjectURL(new Blob([b.slice(p,p+l)],{type:'image/webp'}));p+=l;im.decode().then(()=>{vues[m][i]=im;if(cur===VIS&&!tir)dessine()}).catch(()=>{})}}
-}catch{const im=new Image;im.src=`img/${m==='n'?'n':'s'}-jardin${grand()?'':'-m'}.jpg`;im.decode().then(()=>{vues[m][NT]=im;if(cur===VIS)dessine()}).catch(()=>{lance[m]=false})}}
-const proche=(m,i)=>{for(let d=0;d<=NT;d++){if(vues[m][i-d])return vues[m][i-d];if(vues[m][i+d])return vues[m][i+d]}};
-const FX=[[0,.5],[45,.42],[75,.44],[120,.52]],focT=t=>{for(let i=1;i<FX.length;i++)if(t<=FX[i][0]){const[a,b]=[FX[i-1],FX[i]],k=(t-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*k}return FX.at(-1)[1]};
-function dessine(mode=nuit?'n':'j',al=1){const A=proche(mode,Math.round(tt));if(!A||tt<.5&&al===1){toile.classList.remove('vu');return}if(toile.width!==A.naturalWidth&&al===1){toile.width=A.naturalWidth;toile.height=A.naturalHeight}cx.globalAlpha=al;cx.drawImage(A,0,0,toile.width,toile.height);cx.globalAlpha=1;toile.classList.add('vu')}
-function place(){const i=Math.round(tt);[...$('reperes').children].forEach((b,j)=>{const p=TOUR[j][i];b.dataset.x=p?p[0]:'';b.dataset.y=p?p[1]:''});$('curseur').value=tt;$('tourner').firstElementChild.style.opacity=tt>60?0:1;foc=[focT(tt),.42+.06*tt/NT];cadre()}
-const met=t=>{tt=clamp(t,0,NT);dessine();place()};
-function vise(t,ms){cancelAnimationFrame(ta);if(calme){met(t);return Promise.resolve()}const a=tt,d=ms||400+Math.abs(t-a)*22,t0=performance.now();return new Promise(r=>{const f=n=>{const k=Math.min(1,(n-t0)/d),e=k<.5?2*k*k:1-(2-2*k)**2/2;met(a+(t-a)*e);if(k<1)ta=requestAnimationFrame(f);else r()};ta=requestAnimationFrame(f)})}
-const rembobine=async()=>{const d=foc;await vise(0,350+tt*7);toile.classList.remove('vu')};
-function lache(){cancelAnimationFrame(ta);const f=()=>{tv*=.94;met(tt+tv);if(Math.abs(tv)>.05&&tt>0&&tt<NT)ta=requestAnimationFrame(f);else met(Math.round(tt))};if(!calme)ta=requestAnimationFrame(f)}
-$('curseur').oninput=()=>{cancelAnimationFrame(ta);met(+$('curseur').value)};$('tourner').onclick=e=>{const b=e.target.closest('[data-t]');if(b)vise(+b.dataset.t)};
-async function tourNuit(){const de=nuit?'n':'j';nuit=!nuit;const m=nuit?'n':'j';lance[m]||trames();await new Promise(r=>{const t0=performance.now(),f=()=>vues[m][Math.round(tt)]||proche(m,Math.round(tt))&&performance.now()-t0>1200||performance.now()-t0>9000?r():setTimeout(f,60);f()});
- const t0=performance.now(),d=calme?1:1100;await new Promise(r=>{const f=n=>{const k=Math.min(1,(n-t0)/d);dessine(de,1);dessine(m,k*k*(3-2*k));if(k<1)requestAnimationFrame(f);else r()};requestAnimationFrame(f)});await pose(VIS);affiche();dessine();avance();E.forEach((x,k)=>k!==cur&&image(x))}
-async function salut(){if(montre1||calme)return;montre1=true;await attend(500);if(cur===VIS&&!route&&!tir&&tt===0){await vise(26,1500);if(cur===VIS&&!route&&!tir&&Math.abs(tt-26)<.1)await vise(0,1300)}}
+  while(T&&k<T.length&&n>=p+T[k][1]){const[i,l]=T[k++];vues[m][i]=new Blob([b.slice(p,p+l)],{type:'image/webp'});p+=l;if(cur===VIS&&m===M())appelle()}}
+}catch{try{const r=await fetch(`img/${m==='n'?'n':'s'}-jardin${grand()?'':'-m'}.jpg`);if(!r.ok)throw 0;vues[m][NT]=await r.blob();if(cur===VIS)appelle()}catch{lance[m]=false}}}
+const plusProche=(a,i)=>{for(let d=0;d<=NT;d++){if(a(i-d))return i-d;if(a(i+d))return i+d}return -1};
+const deplie=b=>self.createImageBitmap?createImageBitmap(b):new Promise((ok,non)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=non;i.src=URL.createObjectURL(b)});
+function prepare(m,i){const c=pretes[m],k=m+i;if(i<0||i>NT||c.has(i)||encours.has(k)||!vues[m][i]||encours.size>5)return;encours.add(k);
+ deplie(vues[m][i]).then(b=>{encours.delete(k);c.set(i,b);if(c.size>(grand()?24:34)){let q=i,e=-1;for(const x of c.keys()){const d=Math.abs(x-tt);if(d>e){e=d;q=x}}c.get(q).close?.();c.delete(q)}if(cur===VIS&&m===M()){dessine();appelle(m)}}).catch(()=>encours.delete(k))}
+function appelle(m=M()){const i=Math.round(tt);prepare(m,plusProche(x=>vues[m][x],i));for(let d=1;d<=11;d++){prepare(m,i+d*sens);if(d<4)prepare(m,i-d*sens)}}
+const FX=[[0,.5],[22,.505],[50,.53],[80,.505],[120,.46],[160,.45],[200,.47],[240,.52]],focT=t=>{for(let i=1;i<FX.length;i++)if(t<=FX[i][0]){const[a,b]=[FX[i-1],FX[i]],k=(t-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*k}return FX.at(-1)[1]};
+function dessine(mode=M(),al=1){if(tt<.5&&al===1){toile.classList.remove('vu');peinte='';return}const i=plusProche(x=>pretes[mode].has(x),Math.round(tt));if(i<0)return;const A=pretes[mode].get(i),w=A.naturalWidth||A.width;if(al===1&&peinte===mode+i)return;
+ if(w>toile.width){toile.width=w;toile.height=A.naturalHeight||A.height}cx.globalAlpha=al;cx.drawImage(A,0,0,toile.width,toile.height);cx.globalAlpha=1;peinte=al===1?mode+i:'';toile.classList.add('vu')}
+function place(){const i=Math.round(tt);[...$('reperes').children].forEach((b,j)=>{const p=TOUR[j][i];b.dataset.x=p?p[0]:'';b.dataset.y=p?p[1]:''});$('curseur').value=tt;$('tourner').firstElementChild.style.opacity=tt>NT/2?0:1;foc=[focT(tt),.42+(scene.clientWidth>2.3*scene.clientHeight?.36:.06)*tt/NT];cadre()}
+const pair=t=>2*Math.round(t/2),met=t=>{const a=clamp(t,0,NT);if(a!==tt)sens=a>tt?1:-1;tt=a;appelle();dessine();place()};
+const doucement=k=>k*k*(3-2*k),coupe=()=>joue&&joue(false);
+// un trajet filmé d'avance (60 images par seconde) ; un geste l'interrompt là où il en est. Rend faux si le film n'est pas prêt à temps
+async function film(n,ou,patience=1200,vite=1){
+ if(calme)return false;let v;try{v=await Promise.race([charge(n),attend(patience).then(()=>{throw 0})])}catch{return false}
+ if(cur!==VIS||tir||joue||Math.abs(tt-ou(0))>1)return true;cancelAnimationFrame(ta);
+ let ok,go=true;joue=x=>{go=false;ok=x};plan.append(v);v.style.transitionDuration='0s';v.currentTime=0;v.playbackRate=vite;
+ try{await v.play();await Promise.race([new Promise(r=>v.requestVideoFrameCallback?v.requestVideoFrameCallback(r):v.addEventListener('timeupdate',r,{once:true})),attend(400)])}catch{joue=null;v.remove();return false}
+ v.classList.add('vu');await new Promise(fin=>{const f=()=>{const a=ou(Math.min(1,v.currentTime/v.duration));if(a!==tt)sens=a>tt?1:-1;tt=a;place();if(!go||v.ended||v.error){fin();return}requestAnimationFrame(f)};f()});
+ v.pause();if(go)tt=ou(1);joue=null;met(tt);const m=M(),i=Math.round(tt),t0=performance.now();while(tt>.5&&!pretes[m].has(plusProche(x=>vues[m][x],i))&&performance.now()-t0<700)await attend(30);dessine();v.style.transitionDuration='';v.classList.remove('vu');await attend(190);if(!joue)v.remove();return true}
+async function vise(t,ms){coupe();cancelAnimationFrame(ta);if(calme){met(t);return}
+ if(!ms&&tt<1&&t===NT){if(await film(`tour-${M()}-aller`,k=>NT*doucement(k)))return}
+ if(!ms&&tt>NT-1&&t===0){if(await film(`tour-${M()}-retour`,k=>NT*(1-doucement(k))))return}
+ const a=tt,d=ms||400+Math.abs(t-a)*13,t0=performance.now();return new Promise(r=>{const f=n=>{const k=Math.min(1,(n-t0)/d);met(a+(t-a)*doucement(k));if(k<1)ta=requestAnimationFrame(f);else r()};ta=requestAnimationFrame(f)})}
+const rembobine=async()=>{coupe();if(!(tt>NT-1&&await film(`tour-${M()}-retour`,k=>NT*(1-doucement(k)),200,2)&&tt<1))await vise(0,350+tt*4);toile.classList.remove('vu')};
+function lache(){cancelAnimationFrame(ta);const f=()=>{tv*=.94;met(tt+tv);if(Math.abs(tv)>.08&&tt>0&&tt<NT)ta=requestAnimationFrame(f);else met(pair(tt))};if(!calme)ta=requestAnimationFrame(f);else met(pair(tt))}
+$('curseur').oninput=()=>{coupe();cancelAnimationFrame(ta);met(+$('curseur').value)};$('curseur').onchange=()=>met(pair(+$('curseur').value));$('tourner').onclick=e=>{const b=e.target.closest('[data-t]');if(b)vise(+b.dataset.t)};
+async function tourNuit(){coupe();const de=M();nuit=!nuit;const m=M();lance[m]||trames();appelle(m);await new Promise(r=>{const t0=performance.now(),f=()=>{const e=performance.now()-t0;pretes[m].has(Math.round(tt))||pretes[m].size&&e>1200||e>9000?r():(appelle(m),setTimeout(f,60))};f()});
+ const t0=performance.now(),d=calme?1:1100;await new Promise(r=>{const f=n=>{const k=Math.min(1,(n-t0)/d);peinte='';dessine(de,1);dessine(m,doucement(k));if(k<1)requestAnimationFrame(f);else r()};requestAnimationFrame(f)});peinte='';await pose(VIS);affiche();dessine();avance();E.forEach((x,k)=>k!==cur&&image(x))}
+// à la première arrivée, le palais tourne un peu puis revient : on comprend qu'on peut le faire tourner
+async function salut(){if(montre1||calme)return;montre1=true;await attend(450);if(cur===VIS&&!route&&!tir&&tt===0)await film(`tour-${M()}-salut`,k=>84*Math.sin(Math.PI*k)**2,7000)}
 
 // --- gestes : glisser fait tourner le palais ; ailleurs, glisser déplace l'image
-let tir=null;scene.addEventListener('pointerdown',e=>{if(e.target.closest('button')||route)return;cancelAnimationFrame(ta);tir={x:e.clientX,p:pan,t:tt,l:e.clientX,n:performance.now()};tv=0;scene.classList.add('pris');scene.setPointerCapture(e.pointerId)});
-scene.addEventListener('pointermove',e=>{if(!tir||route)return;if(cur===VIS){const k=130/Math.max(420,scene.clientWidth*.62),n=performance.now();tv=.6*tv+.4*(tir.l-e.clientX)*k/Math.max(1,(n-tir.n)/16.7);tir.l=e.clientX;tir.n=n;met(tir.t+(tir.x-e.clientX)*k)}else{pan=tir.p+e.clientX-tir.x;cadre()}});
+let tir=null;scene.addEventListener('pointerdown',e=>{if(e.target.closest('button')||route)return;coupe();cancelAnimationFrame(ta);tir={x:e.clientX,p:pan,t:tt,l:e.clientX,n:performance.now()};tv=0;scene.classList.add('pris');scene.setPointerCapture(e.pointerId)});
+scene.addEventListener('pointermove',e=>{if(!tir||route)return;if(cur===VIS){const k=260/Math.max(420,scene.clientWidth*.62),n=performance.now();tv=.6*tv+.4*(tir.l-e.clientX)*k/Math.max(1,(n-tir.n)/16.7);tir.l=e.clientX;tir.n=n;met(tir.t+(tir.x-e.clientX)*k)}else{pan=tir.p+e.clientX-tir.x;cadre()}});
 for(const n of['pointerup','pointercancel'])scene.addEventListener(n,()=>{if(!tir)return;const v=cur===VIS&&!route,fr=performance.now()-tir.n<90;tir=null;scene.classList.remove('pris');if(v){if(!fr)tv=0;lache()}});
-scene.addEventListener('wheel',e=>{e.preventDefault();if(route)return;if(cur===VIS){cancelAnimationFrame(ta);met(tt+(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*.06)}else if(cur===0&&e.deltaY>40)va(VIS)},{passive:false});
+scene.addEventListener('wheel',e=>{e.preventDefault();if(route)return;if(cur===VIS){coupe();cancelAnimationFrame(ta);met(tt+(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*.12)}else if(cur===0&&e.deltaY>40)va(VIS)},{passive:false});
 addEventListener('keydown',e=>{
  if(document.querySelector('dialog[open]')&&!$('piece').classList.contains('on'))return;
  if($('piece').classList.contains('on')){if(e.key==='Escape'){e.preventDefault();ferme()}if(e.key==='ArrowRight')autre(1);if(e.key==='ArrowLeft')autre(-1);return}
- if(e.target.id==='curseur'||cur!==VIS||route)return;if(e.key==='ArrowRight')vise(clamp(tt+15,0,NT),350);if(e.key==='ArrowLeft')vise(clamp(tt-15,0,NT),350)});
+ if(e.target.id==='curseur'||cur!==VIS||route)return;if(e.key==='ArrowRight')vise(clamp(tt+30,0,NT),420);if(e.key==='ArrowLeft')vise(clamp(tt-30,0,NT),420)});
 
 // --- entrer dans une pièce : on plonge dans l'image, puis la vraie photo prend le relais
-const P=$('piece'),C=$('cadre'),im=$('p-img');let ici=null,origine=null,retour=false,z={s:1,x:0,y:0},anim=0,tient=null;
+const P=$('piece'),C=$('cadre');let origine=null,retour=false,anim=0,tient=null;
 $('reperes').onclick=e=>{const b=e.target.closest('button');if(!b||route)return;if(b.dataset.va)return va(+b.dataset.va);plonge(b)};
 $('bande').onclick=e=>{const b=e.target.closest('button');if(b)ouvre(b.dataset.g,+b.dataset.n,b)};
 async function plonge(b){
@@ -250,29 +276,61 @@ async function plonge(b){
  const W=scene.clientWidth,H=scene.clientHeight,k=4.2,px=b.dataset.x*B.w/100,py=b.dataset.y*B.h/100;zoom=1;vis.classList.add('route');plan.classList.add('entre');
  plan.style.transform=`translate(${W/2-px*k}px,${H/2-py*k}px) scale(${k})`;await attend(560);ouvre(g,n,b);await attend(500);plan.classList.remove('entre');zoom=null;vis.classList.remove('route');cadre();
 }
-function ouvre(g,n,b){origine=b||document.activeElement;montre(g,n);P.classList.add('on');$('p-titre').focus({preventScroll:true})}
-function ferme(){P.classList.remove('on');if(retour){retour=false;$('details').showModal()}cancelAnimationFrame(anim);(origine?.isConnected?origine:$('menu').firstElementChild).focus({preventScroll:true})}
-function montre(g,n){
- const L=G[g],v=L[n];ici=[g,n];$('p-titre').textContent=v[1];$('b-prec').hidden=!n;$('b-suiv').hidden=n===L.length-1;
- const c=nuit&&v[3]?Math.max(0,v[3].findIndex(a=>a[0]==='De nuit')):0;$('variantes').innerHTML=(v[3]||[]).map((a,i)=>`<button data-f="${a[1]}" data-o="${a[2]}" aria-pressed="${i===c}">${a[0]}</button>`).join('');
- source(c?v[3][c][1]:v[0],c?v[3][c][2]:v[2]||'',v[1]);
-}
-function source(f,note,alt,garde){
- $('p-note').textContent=note;im.style.opacity=garde?1:0;const i=new Image;i.onload=()=>{if(!ici)return;im.src=i.src;im.alt=alt||im.alt;im.style.opacity=1;if(!garde)arrive()};i.src=`img/${f}.jpg`}
-$('variantes').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('variantes').children].forEach(x=>x.setAttribute('aria-pressed',x===b));source(b.dataset.f,b.dataset.o,null,true)};
-const autre=d=>{const n=ici[1]+d;if(G[ici[0]][n])montre(ici[0],n)};$('b-prec').onclick=()=>autre(-1);$('b-suiv').onclick=()=>autre(1);$('b-fermer').onclick=ferme;
-const mini0=()=>Math.max(C.clientWidth/im.naturalWidth,C.clientHeight/im.naturalHeight);
-function applique(){const w=C.clientWidth,h=C.clientHeight,m=mini0();z.s=clamp(z.s,m,m*4);z.x=clamp(z.x,w-im.naturalWidth*z.s,0);z.y=clamp(z.y,h-im.naturalHeight*z.s,0);im.style.transform=`translate(${z.x}px,${z.y}px) scale(${z.s})`}
-async function arrive(){ // léger mouvement de tête à l'entrée
- try{await im.decode()}catch{}cancelAnimationFrame(anim);const w=C.clientWidth,h=C.clientHeight,m=mini0(),W=im.naturalWidth,H=im.naturalHeight,t0=performance.now();
- const f=t=>{const k=calme?1:Math.min((t-t0)/2600,1),e=1-(1-k)**3;z.s=m*(1.14-.14*e);z.x=(w-W*z.s)/2;z.y=(h-H*z.s)*(.72-.14*e);applique();if(k<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
-new ResizeObserver(()=>{if(im.naturalWidth)applique()}).observe(C);
-const doigts=new Map;C.addEventListener('pointerdown',e=>{cancelAnimationFrame(anim);doigts.set(e.pointerId,[e.clientX,e.clientY]);C.setPointerCapture(e.pointerId)});
-C.addEventListener('pointermove',e=>{const a=doigts.get(e.pointerId);if(!a)return;const autres=[...doigts].find(([i])=>i!==e.pointerId);const r=C.getBoundingClientRect();
- if(autres){const o=autres[1],d0=Math.hypot(a[0]-o[0],a[1]-o[1]),d1=Math.hypot(e.clientX-o[0],e.clientY-o[1]);agrandit(d1/(d0||1),(e.clientX+o[0])/2-r.left,(e.clientY+o[1])/2-r.top)}else{z.x+=e.clientX-a[0];z.y+=e.clientY-a[1];applique()}doigts.set(e.pointerId,[e.clientX,e.clientY])});
-for(const n of['pointerup','pointercancel'])C.addEventListener(n,e=>doigts.delete(e.pointerId));
-function agrandit(k,x,y){const a=z.s,m=mini0();z.s=clamp(a*k,m,m*4);z.x=x-(x-z.x)*z.s/a;z.y=y-(y-z.y)*z.s/a;applique()}
-C.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim);const r=C.getBoundingClientRect();agrandit(Math.exp(-e.deltaY*.0014),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+// la photo entière d'abord ; ses voisines sont posées en arc, comme les murs autour de soi, et on tourne la tête en glissant
+const AR={'dernier-verriere':1,'detail-tetes':1.0185,'facade-jour':1.3445,'facade-dore':1.3445,'facade-nuit':1.3445,'hall-escalier-jour':1.777,'hall-hall':2,'hall-vitraux':1.777,'jardin-allee':1.5,'jardin-palmiers':1.5,'restaurant-1':1.491,'restaurant-2':1.491,'veranda-ouverte':1.4906,'veranda-repliee':1.4906,'veranda':1.4906},ar=f=>AR[f]||AR[f.replace(/-nuit$/,'')]||.75;
+let grp=null,ph=[],sp=[],lg=[],tour_=0,boucle=false,pos=0,but=0,act=-1,persp=1,lo=null,aide=0;
+const mod=(a,n)=>((a%n)+n)%n,ecartP=i=>{let d=i-pos;if(boucle)d-=Math.round(d/ph.length)*ph.length;return d};
+function chargeP(i){const f=ph[i];if(!f||f.ok)return;f.ok=true;const im=f.firstChild;im.onload=()=>im.classList.add('la');im.src=`img/${f.dataset.f}.jpg`}
+function met_(i,f){const e=ph[i],im=e.firstChild;if(e.dataset.f===f)return;const n=new Image;n.onload=()=>{im.src=n.src;im.classList.add('la')};e.dataset.f=f;e.ok=true;n.src=`img/${f}.jpg`}
+const fondV=f=>f.style.backgroundImage=`url(img/v-${/^(jardin|restaurant|veranda)/.test(f.dataset.f)?f.dataset.f:f.v0}.jpg)`;
+let deployee=false,montreV=false,grpNuit=null;
+const fich=n=>n.startsWith('veranda')?`veranda-${deployee?'ouverte':'repliee'}${n.endsWith('-nuit')?'-nuit':''}`:n,estV=i=>G[grp]?.[i]?.[0]==='veranda-ouverte';
+function construit(g){grp=g;grpNuit=nuit;act=-1;boucle=G[g].length>3;C.innerHTML='';ph=G[g].map((v,i)=>{const f=document.createElement('figure'),im=new Image,c=nuit&&v[3]?Math.max(0,v[3].findIndex(a=>a[0]==='De nuit')):0;im.alt=v[1];im.draggable=false;f.dataset.f=v[3]?fich(v[3][c][1]):v[0];f.choix=c;f.v0=v[0];fondV(f);f.append(im);C.append(f);return f})}
+function mesure(){const W=C.clientWidth,H=C.clientHeight,m=W<H?28:0;if(!W)return;ph.forEach((f,i)=>{const a=ar(f.dataset.f),w=Math.min(W-m,H*a);lg[i]=w;f.style.width=w+'px';f.style.height=w/a+'px'});
+ const e=8;sp[0]=0;for(let i=1;i<ph.length;i++)sp[i]=sp[i-1]+(lg[i-1]+lg[i])/2+e;tour_=sp[ph.length-1]+(lg[ph.length-1]+lg[0])/2+e;persp=Math.max(W*1.15,720);C.style.perspective=persp+'px';$('b-ver').style.marginBottom=Math.max(22,(H-Math.min(W-m,H*1.4906)/1.4906)/2-74)+'px'}
+function peint(){
+ const n=ph.length,a=Math.floor(pos),k=pos-a,S=i=>sp[mod(i,n)]+(boucle?Math.floor(i/n)*tour_:0),o=boucle||(a>=0&&a<n-1)?S(a)+(S(a+1)-S(a))*k:(pos<0?pos*lg[0]:sp[n-1]+(pos-n+1)*lg[n-1]),R=Math.max(C.clientWidth*1.25,900);
+ ph.forEach((f,i)=>{let d=sp[i]-o;if(boucle)d=mod(d+tour_/2,tour_)-tour_/2;const t=d/R;if(Math.abs(t)>1.05){f.style.visibility='hidden';return}f.style.visibility='';
+  const z=lo&&i===act;f.style.zIndex=z?9:5-Math.round(Math.abs(t)*4);f.style.opacity=lo&&!z?0:1;f.style.setProperty('--v',lo?0:Math.min(.24,Math.abs(d)/lg[i]*.24).toFixed(3));
+  f.style.transform=`translate(-50%,-50%) `+(z?`translate(${lo.x}px,${lo.y}px) scale(${lo.k})`:`translate3d(${(R*Math.sin(t)).toFixed(1)}px,0,${(R*(1-Math.cos(t))).toFixed(1)}px) rotateY(${(-t*57.2958).toFixed(2)}deg)`)});
+ const i=mod(Math.round(pos),n);if(i!==act&&!lo){act=i;legende(i);for(const d of[0,1,-1,2,-2])chargeP(boucle?mod(i+d,n):i+d)}}
+function legende(i){const v=G[grp][i],c=ph[i].choix;$('p-titre').textContent=v[1];$('p-note').textContent=v[3]?v[3][c][2]:v[2]||'';$('b-prec').disabled=!boucle&&!i;$('b-suiv').disabled=!boucle&&i===ph.length-1;
+ $('variantes').innerHTML=(v[3]||[]).map((a,k)=>`<button data-k="${k}" aria-pressed="${k===c}">${a[0]}</button>`).join('');$('b-ver').hidden=!estV(i);if(estV(i)){annonceV();if(!montreV&&!calme){montreV=true;setTimeout(()=>{if(P.classList.contains('on')&&estV(act)&&!deployee)bougeV()},1100)}}}
+// véranda rétractable : un appui la déplie, un autre la replie
+const filmV=()=>`veranda-${ph[act].choix?'n':'j'}-${deployee?'ferme':'ouvre'}`;let enV=false;
+function annonceV(){$('b-ver').textContent=deployee?'Replier la véranda':'Déplier la véranda';if(!calme)charge(filmV()).catch(()=>{})}
+async function bougeV(){if(enV||!estV(act))return;enV=true;const f=ph[act],i=act,b=$('b-ver'),fin=`veranda-${deployee?'repliee':'ouverte'}${f.choix?'-nuit':''}`,ap=new Image;ap.src=`img/${fin}.jpg`;let v;delie();
+ if(!calme)try{const t=setTimeout(()=>b.textContent='Un instant',300);try{v=await Promise.race([charge(filmV()),attend(15000).then(()=>{throw 0})])}finally{clearTimeout(t)}
+  b.textContent=deployee?'La véranda se replie':'La véranda se déplie';f.append(v);v.currentTime=0;v.playbackRate=1;await v.play();await Promise.race([new Promise(r=>v.requestVideoFrameCallback?v.requestVideoFrameCallback(r):setTimeout(r,120)),attend(400)]);v.classList.add('la');
+  await new Promise(r=>{const g=()=>{if(v.ended||v.error||!f.isConnected||act!==i||!P.classList.contains('on'))r();else requestAnimationFrame(g)};g()});v.pause()}catch{v?.remove();v=null}
+ deployee=!deployee;const im=f.firstChild;await ap.decode?.().catch(()=>{});f.dataset.f=fin;f.ok=true;im.src=ap.src;im.classList.add('la');await im.decode?.().catch(()=>{});if(v){v.classList.remove('la');await attend(calme?0:200);v.remove()}enV=false;if(estV(act))annonceV()}
+$('b-ver').onclick=bougeV;
+function glisse(t){anim=0;const dt=Math.min(50,t-(glisse.t||t-16));glisse.t=t;pos+=(but-pos)*(calme?1:1-Math.exp(-dt/(tient?45:glisse.lent||190)));if(Math.abs(but-pos)<.0006){pos=but;glisse.lent=0;peint();return}peint();anim=requestAnimationFrame(glisse)}
+const vers=x=>{but=boucle?x:clamp(x,-.18,ph.length-.82);if(!anim){glisse.t=0;anim=requestAnimationFrame(glisse)}},cale=x=>{x=Math.round(x);return boucle?x:clamp(x,0,ph.length-1)};
+function ouvre(g,n,b){
+ origine=b||document.activeElement;lo=null;C.classList.remove('loupe');cancelAnimationFrame(anim);anim=0;if(grp!==g||grpNuit!==nuit)construit(g);act=-1;
+ P.classList.add('on');mesure();but=n;pos=calme?n:n-.3;if(!boucle&&!n)pos=calme?0:.3;chargeP(n);peint();if(act!==n){act=n;legende(n)}glisse.lent=620;vers(n);$('p-titre').focus({preventScroll:true}); // on arrive en tournant un peu la tête
+ clearTimeout(aide);$('p-aide').classList.toggle('on',ph.length>1&&!ouvre.vu);aide=setTimeout(()=>$('p-aide').classList.remove('on'),4200)}
+function ferme(){P.classList.remove('on');if(retour){retour=false;$('details').showModal()}cancelAnimationFrame(anim);anim=0;(origine?.isConnected?origine:$('menu').firstElementChild).focus({preventScroll:true})}
+$('variantes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k,v=G[grp][act][3][k];[...$('variantes').children].forEach(x=>x.setAttribute('aria-pressed',x===b));ph[act].choix=k;met_(act,fich(v[1]));$('p-note').textContent=v[2];if(estV(act))annonceV();
+ G[grp].forEach((q,j)=>{const z=j===act||!q[3]?-1:q[3].findIndex(a=>a[0]===v[0]);if(z<0)return;const f=fich(q[3][z][1]);ph[j].choix=z;if(ph[j].ok)met_(j,f);else{ph[j].dataset.f=f;fondV(ph[j])}})}; // jour ou nuit : le choix vaut pour toute la série
+const compris=()=>{ouvre.vu=true;$('p-aide').classList.remove('on')},autre=d=>{compris();delie();glisse.lent=260;vers(cale(Math.round(but)+d))};$('b-prec').onclick=()=>autre(-1);$('b-suiv').onclick=()=>autre(1);$('b-fermer').onclick=ferme;
+new ResizeObserver(()=>{if(ph.length){delie();mesure();peint()}}).observe(C);
+// loupe : un appui sur la photo l'agrandit, un autre la remet entière ; deux doigts font pareil
+function delie(){if(!lo)return;lo=null;C.classList.remove('loupe');doux();peint()}
+const doux=()=>{const f=ph[act];if(!f||calme)return;f.style.transition='transform .35s';clearTimeout(f.tm);f.tm=setTimeout(()=>f.style.transition='',380)};
+function loupe(k,x,y){const W=C.clientWidth,H=C.clientHeight,w=lg[act],h=w/ar(ph[act].dataset.f),a=lo||{k:1,x:0,y:0};k=clamp(k,1,4);x-=W/2;y-=H/2;const nx=x-(x-a.x)*k/a.k,ny=y-(y-a.y)*k/a.k,mx=Math.max(0,(w*k-W)/2),my=Math.max(0,(h*k-H)/2);lo={k,x:clamp(nx,-mx,mx),y:clamp(ny,-my,my)};C.classList.add('loupe');pos=but=Math.round(pos);peint()}
+const doigts=new Map;
+C.addEventListener('pointerdown',e=>{if(e.button)return;doigts.set(e.pointerId,[e.clientX,e.clientY]);C.setPointerCapture(e.pointerId);if(doigts.size===1){tient={x:e.clientX,y:e.clientY,l:e.clientX,n:performance.now(),v:0,p:pos,b:false,cible:document.elementFromPoint(e.clientX,e.clientY)};if(!lo)but=pos;C.classList.add('pris')}});
+C.addEventListener('pointermove',e=>{const a=doigts.get(e.pointerId);if(!a||!tient)return;const o=[...doigts].find(([i])=>i!==e.pointerId)?.[1],r=C.getBoundingClientRect();doigts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(Math.hypot(e.clientX-tient.x,e.clientY-tient.y)>6)tient.b=true;if(!tient.b)return;
+ if(o){const d0=Math.hypot(a[0]-o[0],a[1]-o[1]),d1=Math.hypot(e.clientX-o[0],e.clientY-o[1]);loupe((lo?.k||1)*d1/(d0||1),(e.clientX+o[0])/2-r.left,(e.clientY+o[1])/2-r.top);return}
+ if(lo){lo.x+=e.clientX-a[0];lo.y+=e.clientY-a[1];loupe(lo.k,C.clientWidth/2,C.clientHeight/2);return}
+ compris();const n=performance.now(),L=lg[act]||300;tient.v=.65*tient.v+.35*(e.clientX-tient.l)/Math.max(1,n-tient.n);tient.l=e.clientX;tient.n=n;vers(tient.p-(e.clientX-tient.x)/L)});
+for(const n of['pointerup','pointercancel'])C.addEventListener(n,e=>{doigts.delete(e.pointerId);if(doigts.size||!tient)return;const t=tient;tient=null;C.classList.remove('pris');if(lo&&lo.k<1.06){delie();return}
+ if(!t.b&&n==='pointerup'){const i=ph.indexOf(t.cible?.closest?.('figure'));if(i<0)return;if(lo){delie();return}const d=Math.round(ecartP(i));if(d){compris();glisse.lent=260;vers(cale(Math.round(pos)+d))}else if(estV(i))bougeV();else{const r=C.getBoundingClientRect();doux();loupe(2.2,e.clientX-r.left,e.clientY-r.top)}return}
+ if(!lo){const v=performance.now()-t.n<90?t.v:0;glisse.lent=230;vers(cale(but-clamp(v*.5,-.6,.6)))}});
+let molette=0;C.addEventListener('wheel',e=>{e.preventDefault();if(lo)return delie();const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;compris();vers(but+clamp(d,-120,120)/((lg[act]||300)*1.6));clearTimeout(molette);molette=setTimeout(()=>{glisse.lent=230;vers(cale(but))},150)},{passive:false});
 
 // --- détails, à propos
 $('mur').innerHTML=G.details.map((v,i)=>`<button data-n="${i}"><img loading="lazy" src="${mini(v[0])}" alt="">${v[1]}</button>`).join('');
@@ -281,7 +339,7 @@ $('mur').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('details'
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-ferme]'))d.close()}));
 
 // --- départ
-{const i=E.findIndex(e=>'#'+e.id===location.hash);cur=cible=i===1?2:Math.max(0,i);foc=[...E[cur].f];fond.src=photo(E[cur]);affiche();cadre();fond.decode?.().catch(()=>{}).then(()=>{avance();E.forEach((e,k)=>k!==cur&&image(e));if(cur===VIS){trames();salut()}})}
+{const i=E.findIndex(e=>'#'+e.id===location.hash);const dv=location.hash==='#veranda';cur=cible=i===1||dv?2:Math.max(0,i);foc=[...E[cur].f];fond.src=photo(E[cur]);affiche();cadre();fond.decode?.().catch(()=>{}).then(()=>{avance();E.forEach((e,k)=>k!==cur&&image(e));if(cur===VIS){trames();if(dv){montre1=true;ouvre('restaurant',2)}else salut()}})}
 addEventListener('hashchange',()=>{const i=E.findIndex(e=>'#'+e.id===location.hash);if(i>=0&&i!==1&&i!==cur)va(i)});
 }
 </script></body></html>

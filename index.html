@@ -149,6 +149,8 @@ h1{font-size:clamp(54px,7vw,128px);line-height:1}
 .choix{display:inline-flex;border:1px solid var(--terre);color:var(--terre);border-radius:3px;overflow:hidden}
 .choix button{min-height:50px;padding:0 24px;border:0;background:none;font-weight:500;cursor:pointer;transition:background .3s,color .3s}
 .choix button[aria-pressed=true]{background:var(--terre);color:var(--clair)}
+@media (max-width:620px){.choix{display:grid;grid-template-columns:1fr 1fr;width:100%}.choix button:nth-child(-n+2){border-bottom:1px solid var(--terre)}.choix button:nth-child(odd){border-right:1px solid var(--terre)}.choix button{padding:0 10px}}
+.sous a{color:var(--terre);text-underline-offset:4px}
 .avap{position:relative;width:100%;aspect-ratio:16/9;max-height:88svh;overflow:hidden}
 .avap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;transition:opacity .8s}
 .avap img.off{opacity:0}
@@ -351,10 +353,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}footer a,.fm-rgpd a{text-dec
     <h2 class="monte">Le jardin devient la table d’été</h2>
     <div class="monte"><p class="chapo">Le parc de 1&nbsp;100&nbsp;m² peut accueillir la terrasse d’un restaurant gastronomique, ouverte de mai à octobre.</p></div>
   </div>
-  <div class="avap"><img data-e="projet" src="img/jardin-apres-1.jpg" width="1800" height="1208" alt="Le jardin aménagé en terrasse de restaurant, projection" loading="lazy"><img class="off" data-e="actuel" src="img/jardin-avant-1.jpg" width="1800" height="1199" alt="Le jardin du palais aujourd’hui" loading="lazy"></div>
+  <div class="avap"><img data-e="projet" src="img/jardin-apres-1.jpg" width="1800" height="1208" alt="Le jardin aménagé en terrasse de restaurant, projection" loading="lazy"><img class="off" data-e="actuel" src="img/jardin-avant-1.jpg" width="1800" height="1199" alt="Le jardin du palais aujourd’hui" loading="lazy"><img class="off" data-e="nuit" data-src="img/jardin-nuit.jpg" width="1800" height="1207" alt="Le jardin-restaurant de nuit, projection"><img class="off" data-e="veranda" data-src="img/jardin-veranda.jpg" width="1800" height="1208" alt="Le jardin-restaurant avec une véranda de verre et de fer, projection"></div>
   <div class="large sous">
-    <div><div class="choix" role="group" aria-label="Choisir la vue du jardin"><button type="button" data-e="projet" data-note="Visuel d’intention, non contractuel. Aménagement à valider avec l’ABF." aria-pressed="true">Projection</button><button type="button" data-e="actuel" data-note="Photographie de l’état actuel." aria-pressed="false">Aujourd’hui</button></div><p class="mention" id="av-note" style="margin-top:12px" aria-live="polite">Visuel d’intention, non contractuel. Aménagement à valider avec l’ABF.</p></div>
-    <p>Tables nappées, fauteuils en fer forgé, parasols et guirlandes au pied de la façade&nbsp;: 120&nbsp;couverts en plein air. Le palmier, les lauriers roses et les grands arbres sont conservés.</p>
+    <div><div class="choix" role="group" aria-label="Choisir la vue du jardin"><button type="button" data-e="projet" data-note="Visuel d’intention, non contractuel. Aménagement à valider avec l’ABF." aria-pressed="true">De jour</button><button type="button" data-e="nuit" data-note="Visuel d’intention, non contractuel. Aménagement à valider avec l’ABF." aria-pressed="false">De nuit</button><button type="button" data-e="veranda" data-note="Visuel d’intention, non contractuel. Aménagement à valider avec l’ABF." aria-pressed="false">Avec véranda</button><button type="button" data-e="actuel" data-note="Photographie de l’état actuel." aria-pressed="false">Aujourd’hui</button></div><p class="mention" id="av-note" style="margin-top:12px" aria-live="polite">Visuel d’intention, non contractuel. Aménagement à valider avec l’ABF.</p></div>
+    <p>Tables nappées, fauteuils en fer forgé, parasols et guirlandes au pied de la façade&nbsp;: 120&nbsp;couverts en plein air. Le palmier, les lauriers roses et les grands arbres sont conservés. Une véranda rétractable, de verre et de fer, peut s’y ajouter&nbsp;: <a href="visite/#veranda">la voir se déplier</a>.</p>
   </div>
 </section>
 
@@ -502,7 +504,8 @@ $$('[data-expo]').forEach(sec=>{
   mesure();peindre()});
 
 /* jardin : projection ou aujourd'hui */
-$$('.choix button').forEach(b=>b.addEventListener('click',()=>{$$('.choix button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.avap img').forEach(i=>i.classList.toggle('off',i.dataset.e!==b.dataset.e));$('#av-note').textContent=b.dataset.note}));
+{const im=$$('.avap img'),bt=$$('.choix button'),montre=()=>{const e=$('.choix [aria-pressed=true]').dataset.e;im.forEach(i=>i.classList.toggle('off',i.dataset.e!==e))};
+bt.forEach(b=>b.addEventListener('click',()=>{bt.forEach(x=>x.setAttribute('aria-pressed',x===b));$('#av-note').textContent=b.dataset.note;const i=im.find(x=>x.dataset.e===b.dataset.e);if(i.dataset.src){i.src=i.dataset.src;delete i.dataset.src}i.decode().catch(()=>{}).then(montre)}))}
 
 /* formulaire de demande */
 const fm=$('#fm'),form=$('#fmForm'),done=$('#fmDone'),err=$('#fmErr'),send=$('#fmSend');let av2=null;
